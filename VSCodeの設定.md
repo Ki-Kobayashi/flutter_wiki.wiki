@@ -1,5 +1,6 @@
 # ショートカット
 
+*警告修正・Widget操作：　`ctrl + .` 
 * コマンド： `ctrl + shit + P`
 * ファイル検索： `ctrl + P`
 * 変数名の一括変更：`shift + Command + L`
