@@ -1,2 +1,2 @@
 * [Flutterの環境構築関連（）](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/Flutter%E3%81%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E9%96%A2%E9%80%A3%EF%BC%88%EF%BC%89)
-* VSCodeの設定・ショートカット集
+* [VSCodeの設定・ショートカット集](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/VSCode%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%83%BB%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E9%9B%86)
