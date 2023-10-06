@@ -10,10 +10,25 @@
 * 縮小 ： Ctrl  +  -
 * ズームのリセット ： Ctrl  + 0
 
+## Dartでファイル保存時にセミコロンを自動挿入
+ワークスペースのsetting.json
+
+
 ## ファイル保存時の自動アクション追加
 ★参考元：https://zenn.dev/inari_sushio/articles/0f4c606c8340ee
 1. Ctrl/Cmd+Shift+P →「Preferences: Open Settings (JSON)」
-2. 以下追記
+2. .vscode/settings.json に以下追記
+
+■【補足】※コード整形箇所（editor.xxx）でdartに絞りたいときは、下記**[dart]ブロックで囲う**
+```
+  "[dart]": {
+    "editor.codeActionsOnSave": {
+      "quickfix.insertSemicolon": true,
+    }
+  }
+```
+.  
+**■ 追加内容（.vscode/settings.json）**
 ```
 {
 　　 // ツリー構造のガイドを表示
@@ -27,7 +42,7 @@
     "editor.codeActionsOnSave": {
         // コード自動修正
         "source.fixAll": true,
-    // import自動順列
+    　　// import自動順列
         "source.organizeImports": true,
     },
     //　括弧に色付け
