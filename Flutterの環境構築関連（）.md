@@ -14,21 +14,26 @@
 * 「`git config --global --add safe.directory C:/[yourdirectory]/[flutter-base-dir]`」をcmdから叩く
 * 「`git config --global --add safe.directory '*'`」をcmdから叩く
 
-
+  
+  
+  
 
 ***
 
 ## 環境構築（Win11 +　VSCode）
 https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
 
-
 ***
+  
+  
+  
 
 ## FVMの導入
 ### ■FVMのインストール
-dart pub global activate fvm
+`dart pub global activate fvm`
 
-
+  
+  
 ###  ■ 「fvm --version」で下記エラーが出る場合
 　　'fvm' は、内部コマンドまたは外部コマンド、
 　　操作可能なプログラムまたはバッチ ファイルとして認識されていません。
@@ -37,7 +42,8 @@ dart pub global activate fvm
 　2. Warning箇所でpathが表示される
   3. Pathを環境変数に追加する（Pathを通す）
 
-
+  
+  
 ###  ■ fvmがインストールされたか確認
 　※Pathを通したら、コマンドプロンプトやVSCodeを立ち上げ直して確認すること
 　`fvm --version`
@@ -59,28 +65,24 @@ dart pub global activate fvm
 
 　★ 管理者コマンドプロンプトから、「`fvm use 3.13.4`」を実行する
 
-
-
-
-***
-
-**ーーーーーーーーー　プロジェクトに導入する人のみ（Gitで共有されるため）　ーーーーーーーー**
-
-***
+  
+  
+  
+**ーーーーーーーーー　【FVMの続き】プロジェクトに導入する人のみ（Gitで共有されるため）　ーーーーーーーー*
 
 
 ###  ■ VSCodeに以下追記
 　★.gitignore
   　`.fvm/flutter_sdk`　←追記
   　　https://fvm.app/docs/getting_started/configuration
-
-
+  
+  
 　★.vscode/settings.json
 　　※↑ファイルの開き方（ワークスペース）
 	・「>open settings json」 をVSCode上部から入力
 	・選択肢から、ワークスペースの方を選択
 	・以下を追記
-
+```
 {
   "dart.flutterSdkPath": ".fvm/flutter_sdk",
   // Remove .fvm files from search
@@ -92,8 +94,10 @@ dart pub global activate fvm
     "**/.fvm": true
   }
 }
-
-
+```
+    
+  
+  
 ## Freezedについて
 ーーーーーーーーーーーーー【　Freezed　】ーーーーーーーーーーーー
 https://note.com/saburo_engineer/n/n2c3774008016
