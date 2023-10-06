@@ -51,9 +51,11 @@ dart pub global activate fvm
 
 
 ###  ■ useコマンドからのSDKインストールで、下記エラー出る場合
+```
  　Could not install 3.13.4
   　     or
 　 Seems you don't have the required permissions on
+```
 
 　★ 管理者コマンドプロンプトから、「`fvm use 3.13.4`」を実行する
 
