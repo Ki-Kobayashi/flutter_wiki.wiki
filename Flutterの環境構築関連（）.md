@@ -1,4 +1,4 @@
-## エラー対処
+# エラー対処
 ### ■ Flutterコマンドを叩くと「"Unable to find git in your PATH"」エラーがでる
 
 ※FVMが導入されている前提（pathも通してる）で試したこと（FVM導入方法：こちら）
@@ -28,7 +28,7 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
   
   
 
-## FVMの導入
+# FVMの導入
 ### ■FVMのインストール
 `dart pub global activate fvm`
 
@@ -98,7 +98,7 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
     
   
   
-## Freezedについて
+# Freezedについて
 ーーーーーーーーーーーーー【　Freezed　】ーーーーーーーーーーーー
 https://note.com/saburo_engineer/n/n2c3774008016
 
