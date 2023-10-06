@@ -42,6 +42,8 @@
     "editor.codeActionsOnSave": {
         // コード自動修正
         "source.fixAll": true,
+        // セミコロン自動追加
+        "quickfix.insertSemicolon": true,
     　　// import自動順列
         "source.organizeImports": true,
     },
