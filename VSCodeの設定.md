@@ -1,0 +1,43 @@
+## フォントの拡大・縮小をする設定(Ctrl + マウスホイール)
+1. メニューバーから「ファイル(F)」→「ユーザー設定」→「設定」をクリック
+2. 下記画像の設定
+<img src="https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/673b4119-bd17-4bb8-b71c-47a4c34f0527" width="50%" />
+
+## VSCodeの外観サイズの変更
+**■ ショートカット**
+
+* 拡大 ： Ctrl  +  ;
+* 縮小 ： Ctrl  +  -
+* ズームのリセット ： Ctrl  + 0
+
+## ファイル保存時の自動アクション追加
+★参考元：https://zenn.dev/inari_sushio/articles/0f4c606c8340ee
+1. Ctrl/Cmd+Shift+P →「Preferences: Open Settings (JSON)」
+2. 以下追記
+```
+{
+　　 // ツリー構造のガイドを表示
+    "dart.previewFlutterUiGuides": true,
+    // 以下はオプション
+    "dart.previewFlutterUiGuidesCustomTracking": true,
+    "dart.closingLabels": false,
+
+    // コード自動整形
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        // コード自動修正
+        "source.fixAll": true,
+    // import自動順列
+        "source.organizeImports": true,
+    },
+    //　括弧に色付け
+    "editor.bracketPairColorization.enabled": true,
+    // 括弧間の補助線
+    "editor.guides.bracketPairs": true,
+    // Dart Code v3.28 より前： "dart.previewLsp": true,
+    // Dart Code v3.28 以降　↓
+    "dart.useLsp": true,
+    // always, prompt（選択制）, never のオプションあり（クラス名は F2 で変更する必要あり）
+    "dart.renameFilesWithClasses": "always",
+}
+```
