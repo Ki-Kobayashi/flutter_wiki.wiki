@@ -65,7 +65,11 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 
 　★ 管理者コマンドプロンプトから、「`fvm use 3.13.4`」を実行する
 
-  
+### ■※補足※
+FVMを導入したら、ターミナルでflutterコマンドを使用するとき、先頭にfvmをつける必要があります。
+（例）
+　・導入前 ：flutter clean
+　・導入”後"：fvm fllutter clean
   
   
 **ーーーーーーーーー　【FVMの続き】プロジェクトに導入する人のみ（Gitで共有されるため）　ーーーーーーーー*
