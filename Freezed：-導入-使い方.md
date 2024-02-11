@@ -39,15 +39,15 @@
 @freezedと打つと、Freezedコードが自動追記されるようにする
 
 1．File/configuration/Editor/Live Templates  
-	→ Flutter →　右上の＋　→　LiveTemplate  
+　　→ Flutter →　右上の＋　→　LiveTemplate  
 2．以下登録  
-	・Abbreviation→@freezed  
-		入力補完する時の文字列。自分で分かりやすい名前を命名  
-	・Description  
-		テンプレートの説明。自分で分かりやすい説明を入力  
-	・Template Text  
-		以下のテンプレートを入力  
- 
+　・Abbreviation→@freezed  
+　　　　入力補完する時の文字列。自分で分かりやすい名前を命名  
+　・Description  
+　　　　テンプレートの説明。自分で分かりやすい説明を入力  
+　・Template Text  
+　　　　以下のテンプレートを入力  
+   
 ```dart
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -66,21 +66,22 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
 ```
   
 3．Edit variables 押下し、以下のように登録  
-		FILE_NAME  
-			Expression  
-				fileNameWithoutExtension()  
-			Default value  
-				fileNameWithExtension()  
-			Skip if defined  
-				checked  
-		CLASS_NAME  
-			Expression  
-				underscoresToCamelCase(String)  
-			Default value  
-				capitalize(underscoresToCamelCase(fileNameWithoutExtension()))  
-			Skip if defined  
-				checked  
-				
+　　FILE_NAME  
+　　　　　Expression  
+　　　　　　　fileNameWithoutExtension()  
+　　　　　Default value  
+　　　　　　　fileNameWithExtension()  
+　　　　　Skip if defined  
+　　　　　　　checked  
+  
+　　CLASS_NAME  
+　　　　　Expression  
+　　　　　　　underscoresToCamelCase(String)  
+　　　　　Default value  
+　　　　　　　capitalize(underscoresToCamelCase(fileNameWithoutExtension()))  
+　　　　　Skip if defined  
+　　　　　　　checked  
+  			
 4. 下のdefine直下のChange押下  
 	→ Dart/Top-level　だけにチェック  
   
@@ -94,8 +95,7 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
     
   
 .
-# 🟩 【AndroidStudio】Freezedスぺニット追加
-@freezedと打つと、Freezedコードが自動追記されるようにする
+# 🟩 
   
   
   
