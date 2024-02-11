@@ -23,18 +23,62 @@
   
 .
 # 🟩 【VSCode】Freezedスぺニット追加
-@freezedと打つと、Freezedコードが自動追記されるようにする
+@freezedと打つと、Freezedコードが自動追記されるようにする  
+  
+1. ctrl + SHIFT + P （ or [表示]→[コマンドパレット] ）
+2. 「Configure User Snippets」と入力
+3. 「dart.json」を選択
+4. 以下を追記する
   
   
   
-## 🟡 
+## 🟡 dart.json
  
-```dart
+```json
+{
+	// Place your snippets for dart here. Each snippet is defined under a snippet name and has a prefix, body and
+	// description. The prefix is what is used to trigger the snippet and the body will be expanded and inserted. Possible variables are:
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. Placeholders with the
+	// same ids are connected.
+	// Example:
+	// "Print to console": {
+	//  "prefix": "log",
+	//  "body": [
+	//    "console.log('$1');",
+	//    "$2"
+	//  ],
+	//  "description": "Log output to console"
+	// }
+	"Freezed class template": {
+	  "prefix": "@freezed",
+	  "description": "Create a Freezed class",
+	  "body": [
+		  "import 'package:freezed_annotation/freezed_annotation.dart';",
+		  "import 'package:flutter/foundation.dart';",
+		  "part '${TM_FILENAME_BASE}.freezed.dart';",
+		  "part '${TM_FILENAME_BASE}.g.dart';",
+		  "",
+		  "@freezed",
+		  "class ${1:DataClass} with _$${1:DataClass} {",
+		  "\tconst factory ${1:DataClass}({",
+		  "\t\t@Default(0) int counter, // Add your fields here",
+		  "\t}) = _${1:DataClass};",
+		  "",
+		  "\tfactory ${1:DataClass}.fromJson(Map<String, dynamic> json) =>",
+		  "\t\t_$${1:DataClass}FromJson(json);",
+		  "}"
+	  ]
+	},
+  }
 ```
   
+.  
+## 🟡 使い方
+ファイルを作成し、「@freezed」と入力すると自動補完で登録したコードが反映される
     
   
-.
+  
+.  
 # 🟩 【AndroidStudio】Freezedスぺニット追加
 @freezedと打つと、Freezedコードが自動追記されるようにする
 
@@ -86,7 +130,7 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
 	→ Dart/Top-level　だけにチェック  
   
   
-  
+.  
 ## 🟡 使い方
 ファイルを作成し、「@freezed」と入力すると自動補完で登録したコードが反映される
  
