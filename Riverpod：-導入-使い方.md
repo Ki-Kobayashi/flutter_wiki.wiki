@@ -61,13 +61,7 @@ import 'application.dart';
 // 全APIをJson取得にするか
 bool isRelease = false;
 // 個別にAPIをJson取得（ isRelease が　false　であること）
-bool isDevArticle = true;
-bool isDevComment = true;
-bool isDevOrder = true;
-bool isDevPurchase = true;
-bool isDevReaction = true;
-bool isDevFollowedMedia = true;
-bool isDevNotice = true;
+bool isDevSample = true;
 
 Future<void> main() async {
   // // 初期化が完了するまでSplash表示
@@ -75,7 +69,7 @@ Future<void> main() async {
   // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   WidgetsFlutterBinding.ensureInitialized();
-
+  // 💡アプリを縦画面のみする（画面回転なし）
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
@@ -87,13 +81,7 @@ Future<void> main() async {
 
   // TODO:検証完了後に以下&関連変数を削除
   if (isRelease) {
-    isDevArticle = false;
-    isDevComment = false;
-    isDevOrder = false;
-    isDevPurchase = false;
-    isDevReaction = false;
-    isDevFollowedMedia = false;
-    isDevNotice = false;
+    isDevSample = false;
   }
 
   // 初期化完了後Splash終了
