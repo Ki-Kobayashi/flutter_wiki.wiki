@@ -140,6 +140,11 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
   
 .
 # 🟩 Freezedは、「Dto（Request / Response）」「状態管理するためのモデル（State）」の作成に使用できる
+* APIのDTOは通常、変更されないことが望ましい。  
+　　👉 Freezedを使用することで、生成されたクラスは不変で再代入不可能なものとなり、意図しない変更が防げられる  
+    
+* FreezedはEquatableの機能を提供しており、等価性の確認が容易。  
+　　👉これは、APIのResponseオブジェクトなどで特に重要  
   
   
   
