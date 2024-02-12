@@ -3,13 +3,21 @@
   
   
 ## 🟡 pubspec.yaml
+```dart
+fvm flutter pub add freezed_annotation
+fvm flutter pub add json_annotation
+fvm flutter pub add --dev build_runner
+fvm flutter pub add --dev freezed
+fvm flutter pub add --dev json_serializable
+```
  
+◆公式
 ```xml
 	dependencies:
-	  # https://pub.dev/packages/json_serializable　👈追加
-	  json_serializable: ^6.2.0 
 	  # https://pub.dev/packages/freezed_annotation 👈追加
 	  freezed_annotation: ^2.0.3
+          # https://pub.dev/packages/json_annotation/install  👈追加
+          json_annotation: ^4.8.1
 	  
 	dev_dependencies:
 		…
@@ -17,6 +25,8 @@
 	  build_runner: ^2.1.11
 	  # https://pub.dev/packages/freezed/install　 👈追加
 	  freezed: ^2.0.3+1
+	  # https://pub.dev/packages/json_serializable　👈追加
+	  json_serializable: ^6.2.0 
 ```
   
     
