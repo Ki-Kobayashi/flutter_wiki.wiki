@@ -114,7 +114,8 @@ Future<void> main() async {
   
 .
 # 🟩 STEP_2:[Freezed](https://pub.dev/packages/freezed) や [json_serializable](https://pub.dev/packages/json_serializable) なを使用して、状態管理するためのモデルを定義
-
+※以下を参照
+[Freezed： 導入+使い方](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/Freezed%EF%BC%9A-%E5%B0%8E%E5%85%A5-%E4%BD%BF%E3%81%84%E6%96%B9)
   
   
 ## 🟡
