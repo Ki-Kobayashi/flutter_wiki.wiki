@@ -68,7 +68,9 @@ Future<void> main() async {
   // WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
+  // 💡 `runApp` 関数が終わる前に何か処理を実行する場合は `ensureInitialized()` メソッドを追記する必要がある（provider の override を使用するなど）
   WidgetsFlutterBinding.ensureInitialized();
+
   // 💡アプリを縦画面のみする（画面回転なし）
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -87,12 +89,11 @@ Future<void> main() async {
   // 初期化完了後Splash終了
   // FlutterNativeSplash.remove();
 
-  // TODO:初回起動時はログイン画面、それ以外はサービスTOP（初回起動の判定はSplash後のtop画面でいずれかのボタンを押下したか）
-
   runApp(
-    ProviderScope(
+    ProviderScope( 👈　ここを追加
       overrides: [
-        // SharedPreferenceを 
+        // 💡SharedPreferences のインスタンス取得は非同期です。
+　　　　//    SharedPreferences を使いたいとき、毎回非同期でインスタンスを取得せずに使用するためにも、 Provider を使ってインスタンスをキャッシュ 
         // https://riverpod.dev/ja/docs/concepts/scopes#initialization-of-synchronous-provider-for-async-apis
         sharedPreferencesProvider.overrideWithValue(
           await SharedPreferences.getInstance(),
@@ -103,9 +104,9 @@ Future<void> main() async {
         ),
         // TODO:リリース時は、stub用を見ないよう「isDev～」の分岐削除（RestClientのみにする）
         // サンプルデータソース
-        sapmleDataSourceProvider.overrideWith((ref) => ref.watch(isDevSample
-            ? stubSapmleDataSourceProvider
-            : sapmleRestClientProvider)),
+        xxxDataSourceProvider.overrideWith((ref) => ref.watch(isDevSample
+            ? stubXxxDataSourceProvider
+            : xxxRestClientProvider)),
       ],
       child: const Application(),
     ),
