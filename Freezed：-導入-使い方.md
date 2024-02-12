@@ -181,22 +181,29 @@ class Article with _$Article {
       _$ArticleFromJson(json);
 }
 ```
- 
-```dart
-```
-  
+
     
   
 .
-# 🟩  
+# 🟩 コードの生成 
+生成コマンドを実行する前に、以下の点が相違がないかを必ず確認する。  
+  
+* part 行のファイル名が一致しているか？
+* Part行が、「xxx_xxx.g.dart」「xxx_xxx.freezed.dart」の2つがあるか
+* クラス名に該当する箇所が、6箇所あるか（例：Articleなら、それが6箇所）
 
   
+上記の確認が終わったら、以下のコマンドをVSCodeのターミナルで実行する  
   
-## 🟡
-
+## 🟡自動生成コマンド
  
 ```dart
+fvm flutter pub run build_runner build --delete-conflicting-outputs
 ```
+@freezed が付与された作成ファイルと同じ階層に、以下2つのファイルが生成されれば成功
+  
+* xxx_xxx.g.dart
+* xxx_xxx.freezed.dart
   
     
   
