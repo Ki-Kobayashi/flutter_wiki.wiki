@@ -160,6 +160,12 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
 ## 🟡 使い方
 ファイルを作成し、「@freezed」と入力すると自動補完で登録したコードが反映される
  
+    
+  
+  
+.  
+# 🟩 【補足】VSCodeの便利プラグインを使用する
+![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/872133c3-a21b-4cd1-a98d-eb32f679ad43)
 
   
     
