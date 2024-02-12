@@ -118,10 +118,37 @@ Future<void> main() async {
 [Freezed： 導入+使い方](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/Freezed%EF%BC%9A-%E5%B0%8E%E5%85%A5-%E4%BD%BF%E3%81%84%E6%96%B9)
   
   
-## 🟡
+## 🟡【例】
+* APIの DTO (Request, Response) を作成する場合  
+　　　👉　Keyが変数名と異なるときは、**「@JsonKey(name: 'xxx_xxx')」**を使用する  
 
+* Riverpodで管理する State 作成する場合  
+　　　👉　データがないとき用に、**「@Default('')」**を使用する  
+
+* Dto 兼 Riverpodで管理する State 作成する場合  
+　　　👉　データがないとき用に、**「@JsonKey(name: 'xxx_xxx')」&「@Default('')」**を使用する  
  
 ```dart
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'article.freezed.dart';
+part 'article.g.dart';
+
+@freezed
+class Article with _$Article {
+  const factory Article({
+    @Default('') @JsonKey(name: 'article_id') String articleId,
+    @Default('') String published,
+    @Default('') String title,
+    @Default('') String description,
+    @Default('') @JsonKey(name: 'image_alt') String imageAlt,
+    @Default('') String category,
+    @Default('') @JsonKey(name: 'src_url') String srcUrl,
+  }) = _Article;
+
+  factory Article.fromJson(Map<String, dynamic> json) =>
+      _$ArticleFromJson(json);
+}
 ```
   
     
