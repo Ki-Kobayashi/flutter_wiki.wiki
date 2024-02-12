@@ -2,6 +2,11 @@
 https://pub.dev/packages/freezed#install
   
   
+* json_serializable  
+　　👉 **シリアライズ・デシリアライスに特化**したパッケージ：Json変換に必須  
+  
+  
+.  
 ## 🟡 pubspec.yaml
 ```dart
 fvm flutter pub add freezed_annotation
