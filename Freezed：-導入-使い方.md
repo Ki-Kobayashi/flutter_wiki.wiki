@@ -204,8 +204,9 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
   
   
 .  
-🛑ネストしたクラスがシリアライズされるようにするには、**「@JsonSerializable(explicitToJson: true)」をコンストラクタの上に記述**する  
-  
+### 🛑ネストしたクラスがシリアライズされるようにするには、**「@JsonSerializable(explicitToJson: true)」をコンストラクタの上に記述**する 
+   
+これを記述しないと、Json変換が上手くできずに、エラーになる  
 .  
 ```dart
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -232,7 +233,28 @@ class Article with _$Article {
       _$ArticleFromJson(json);
 }
 ```
+  
+.  
+### 🛑ネストされる側は、コンストラクタの上にアノテーション不要
+```dart
+import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'article_comment.freezed.dart';
+part 'article_comment.g.dart';
+
+@freezed
+class ArticleComment with _$ArticleComment{
+　// 👇内部にtoJsonが必要なオブジェクトがネストしている場合、これをつけて呼び出してもらうようにする　
+  const factory ArticleComment({
+    @Default('') @JsonKey(name: 'comment_id') String commentId,
+    @Default('') String description,
+    ・・・
+  }) = _ArticleComment;
+
+  factory ArticleComment.fromJson(Map<String, dynamic> json) =>
+      _$ArticleCommentFromJson(json);
+}
+```
     
   
 .
