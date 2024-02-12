@@ -28,6 +28,7 @@ fvm flutter pub add --dev json_serializable
 	  # https://pub.dev/packages/json_serializable　👈追加
 	  json_serializable: ^6.2.0 
 ```
+![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/6338e804-3b29-402c-80be-7157a8da7151)
   
     
   
