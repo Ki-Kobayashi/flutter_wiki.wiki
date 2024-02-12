@@ -1,5 +1,5 @@
-# 🟩 パッケージの導入 
-
+# 🟩 パッケージの導入 【👇公式ページ】
+https://pub.dev/packages/freezed#install
   
   
 ## 🟡 pubspec.yaml
@@ -33,14 +33,14 @@ fvm flutter pub add --dev json_serializable
   
 .
 # 🟩 analysis_options.yaml に以下追加 
-
+Analysisからfreezedが生成したコードを除外し、warningだらけを防ぐ
 ```yaml
 analyzer:
-  errors:
-    invalid_annotaion_target: ignore
   exclude:
-    - '**/*.freezed.dart'
-    - '**/*.g.dart'
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    invalid_annotation_target: ignore
 ``` 
     
   
