@@ -151,6 +151,7 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
 ## 🟡【例】
 * APIの DTO (Request, Response) を作成する場合  
 　　　👉　Keyが変数名と異なるときは、**「@JsonKey(name: 'xxx_xxx')」**を使用する  
+　　　👉　APIのレスポンスが一部の情報を含まない場合：フィールドが存在しない場合でも**エラーが発生せず、デフォルト値が利用**
 
 * Riverpodで管理する State 作成する場合  
 　　　👉　データがないとき用に、**「@Default('')」**を使用する  
