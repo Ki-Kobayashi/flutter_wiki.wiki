@@ -29,7 +29,19 @@ fvm flutter pub add --dev json_serializable
 	  json_serializable: ^6.2.0 
 ```
 ![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/6338e804-3b29-402c-80be-7157a8da7151)
+   
   
+.
+# 🟩 analysis_options.yaml に以下追加 
+
+```yaml
+analyzer:
+  errors:
+    invalid_annotaion_target: ignore
+  exclude:
+    - '**/*.freezed.dart'
+    - '**/*.g.dart'
+``` 
     
   
 .
@@ -207,9 +219,14 @@ class Article with _$Article {
 上記の確認が終わったら、以下のコマンドをVSCodeのターミナルで実行する  
   
 ## 🟡自動生成コマンド
+下記の"いずれか"のコマンド
  
 ```dart
+💡コマンド実行した時のみ生成
 fvm flutter pub run build_runner build --delete-conflicting-outputs
+
+💡変更があれば常時生成
+fvm flutter pub run build_runner watch -d
 ```
 @freezed が付与された作成ファイルと同じ階層に、以下2つのファイルが生成されれば成功
   
