@@ -168,6 +168,7 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
 ![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/872133c3-a21b-4cd1-a98d-eb32f679ad43)  
   
 下記のショートカットで、コードの補完が効くようになる  
+🛑一番下のUnionは、Dart3で導入された` sealed class` で賄えるので、**今後は不要**。
   
 ![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/f587a7c3-b7a5-4970-8ca3-262e3eeb0073)  
 
