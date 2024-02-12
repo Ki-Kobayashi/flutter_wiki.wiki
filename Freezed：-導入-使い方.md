@@ -200,7 +200,10 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
 
 * Dto 兼 Riverpodで管理する State 作成する場合  
 　　　👉　データがないとき用に、**「@JsonKey(name: 'xxx_xxx')」&「@Default('')」**を使用する  
- 
+  
+  
+.  
+🛑ネストしたクラスがシリアライズされるようにするには、「@JsonSerializable(explicitToJson: true)」をコンストラクタの上に記述する
 ```dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -209,6 +212,8 @@ part 'article.g.dart';
 
 @freezed
 class Article with _$Article {
+　// 👇内部にtoJsonが必要なオブジェクトがネストしている場合、これをつけて呼び出してもらうようにする　
+ 🛑@JsonSerializable(explicitToJson: true) 
   const factory Article({
     @Default('') @JsonKey(name: 'article_id') String articleId,
     @Default('') String published,
@@ -217,6 +222,7 @@ class Article with _$Article {
     @Default('') @JsonKey(name: 'image_alt') String imageAlt,
     @Default('') String category,
     @Default('') @JsonKey(name: 'src_url') String srcUrl,
+    @Default([]) @JsonKey(name: 'article_comments') List<Comment> articleComments // 👈toJsonが必要なオブジェクトがネスト
   }) = _Article;
 
   factory Article.fromJson(Map<String, dynamic> json) =>
