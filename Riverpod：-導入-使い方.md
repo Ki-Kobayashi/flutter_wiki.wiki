@@ -113,14 +113,19 @@ Future<void> main() async {
     
   
 .
-# 🟩 STEP_2:[Freezed](https://pub.dev/packages/freezed) や [json_serializable](https://pub.dev/packages/json_serializable) なを使用して、状態管理するためのモデルを定義
-※以下を参照
-[Freezed： 導入+使い方](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/Freezed%EF%BC%9A-%E5%B0%8E%E5%85%A5-%E4%BD%BF%E3%81%84%E6%96%B9)
+# 🟩 Freezedは、「Dto（Request / Response）」「状態管理するためのモデル（State）」の作成に使用できる
+* APIのDTOは通常、変更されないことが望ましい。  
+　　👉 Freezedを使用することで、生成されたクラスは不変で再代入不可能なものとなり、意図しない変更が防げられる  
+    
+* FreezedはEquatableの機能を提供しており、等価性の確認が容易。  
+　　👉これは、APIのResponseオブジェクトなどで特に重要  
+  
   
   
 ## 🟡【例】
 * APIの DTO (Request, Response) を作成する場合  
 　　　👉　Keyが変数名と異なるときは、**「@JsonKey(name: 'xxx_xxx')」**を使用する  
+　　　👉　APIのレスポンスが一部の情報を含まない場合：フィールドが存在しない場合でも**エラーが発生せず、デフォルト値が利用**
 
 * Riverpodで管理する State 作成する場合  
 　　　👉　データがないとき用に、**「@Default('')」**を使用する  
