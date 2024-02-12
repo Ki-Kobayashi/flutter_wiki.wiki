@@ -33,7 +33,9 @@ fvm flutter pub add --dev json_serializable
   
 .
 # 🟩 analysis_options.yaml に以下追加 
-Analysisからfreezedが生成したコードを除外し、warningだらけを防ぐ
+Analysisからfreezedが生成したコードを除外し、warningだらけを防ぐ  
+（※json_serializable　未使用なら、不要）  
+  
 ```yaml
 analyzer:
   exclude:
@@ -78,6 +80,7 @@ analyzer:
 	  "body": [
 		  "import 'package:freezed_annotation/freezed_annotation.dart';",
 		  "import 'package:flutter/foundation.dart';",
+		  "",
 		  "part '${TM_FILENAME_BASE}.freezed.dart';",
 		  "part '${TM_FILENAME_BASE}.g.dart';",
 		  "",
