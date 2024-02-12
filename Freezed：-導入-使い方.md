@@ -202,8 +202,11 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
 　　　👉　データがないとき用に、**「@JsonKey(name: 'xxx_xxx')」&「@Default('')」**を使用する  
   
   
+  
 .  
-🛑ネストしたクラスがシリアライズされるようにするには、「@JsonSerializable(explicitToJson: true)」をコンストラクタの上に記述する
+🛑ネストしたクラスがシリアライズされるようにするには、**「@JsonSerializable(explicitToJson: true)」をコンストラクタの上に記述**する  
+  
+.  
 ```dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 
