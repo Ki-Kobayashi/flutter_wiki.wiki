@@ -205,20 +205,36 @@ fvm flutter pub run build_runner build --delete-conflicting-outputs
 * xxx_xxx.g.dart
 * xxx_xxx.freezed.dart
   
+
+***
+以降、補足情報
     
   
 .
-# 🟩  
+# 🟩 factoryコンストラクタとは 
 
   
   
-## 🟡
-
+## 🟡factoryの使用2つ
  
+### 💎 シンプルな facotry コンストラクタ
 ```dart
+class MyClass {
+  factory MyCLass() {
+    // Do something...（MyClass型のインスタンスを返す）
+  }
+}
 ```
   
-    
+.  
+### 💎 facotry コンストラクタ ＋ 拡張関数
+```dart
+class MyClass {
+  factory MyCLass.fromJson(Map<String, dynamic> json) {
+    // JsonコードからMyClassのインスタンスを生成する
+  }
+}
+```    
   
 .
 # 🟩  
