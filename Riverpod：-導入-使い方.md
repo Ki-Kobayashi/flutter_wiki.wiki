@@ -3,7 +3,7 @@ https://riverpod.dev/ja/docs/introduction/getting_started
   
   
 .  
-# 🟩 必要パッケージの導入
+# 🟩 STEP_0: 必要パッケージの導入
 【[pubdev](https://pub.dev/)】より下記追加  
    
 ## 🟡 pubspec.yaml
@@ -48,12 +48,7 @@ flutter pub add dev:【**dev_**dependenciesに追加したいパッケージ名�
     
   
 .
-# 🟩　MyApp を ProviderScopeで囲う
-
-  
-  
-  
-## 🟡 
+# 🟩 STEP_1: MyApp を ProviderScopeで囲う
  
 ```dart
 import 'application.dart';
@@ -118,7 +113,7 @@ Future<void> main() async {
     
   
 .
-# 🟩  
+# 🟩 STEP_2:[Freezed](https://pub.dev/packages/freezed) や [json_serializable](https://pub.dev/packages/json_serializable) なを使用して、状態管理するためのモデルを定義
 
   
   
