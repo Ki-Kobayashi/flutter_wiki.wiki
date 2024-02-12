@@ -165,7 +165,11 @@ class $CLASS_NAME$ with _$$$CLASS_NAME$ {
   
 .  
 # 🟩 【補足】VSCodeの便利プラグインを使用する
-![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/872133c3-a21b-4cd1-a98d-eb32f679ad43)
+![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/872133c3-a21b-4cd1-a98d-eb32f679ad43)  
+  
+下記のショートカットで、コードの補完が効くようになる  
+  
+![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/f587a7c3-b7a5-4970-8ca3-262e3eeb0073)  
 
   
     
