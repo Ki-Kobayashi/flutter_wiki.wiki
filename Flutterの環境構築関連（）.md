@@ -1,5 +1,5 @@
-# エラー対処
-### ■ Flutterコマンドを叩くと「"Unable to find git in your PATH"」エラーがでる
+# 🟩 エラー対処
+## 🟡 Flutterコマンドを叩くと「"Unable to find git in your PATH"」エラーがでる
 
 ※FVMが導入されている前提（pathも通してる）で試したこと（FVM導入方法：こちら）
 ※下記のいずれかの対処で行ける、、、はず、、、
@@ -16,25 +16,26 @@
 
   
   
+    
   
-
+.
 ***
 
-## 環境構築（Win11 +　VSCode）
+## 🟡 環境構築（Win11 +　VSCode）
 https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
 
 ***
   
+    
   
-  
-
-# FVMの導入
+.
+# 🟩 FVMの導入
 ### ■FVMのインストール
 `dart pub global activate fvm`
 
   
   
-###  ■ 「fvm --version」で下記エラーが出る場合
+## 🟡 「fvm --version」で下記エラーが出る場合
 　　'fvm' は、内部コマンドまたは外部コマンド、
 　　操作可能なプログラムまたはバッチ ファイルとして認識されていません。
 
@@ -43,20 +44,25 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
   3. Pathを環境変数に追加する（Pathを通す）
 
   
+    
   
-###  ■ fvmがインストールされたか確認
+. 
+## 🟡 fvmがインストールされたか確認
 　※Pathを通したら、コマンドプロンプトやVSCodeを立ち上げ直して確認すること
 　`fvm --version`
-
-
-
-###  ■ プロジェクトに指定したFLutterSDKを適用
+  
+    
+  
+. 
+## 🟡 プロジェクトに指定したFLutterSDKを適用
 　`fvm use 3.13.4`
 
 　※上記バージョンがインストールされていなければ聞かれるので、**「y」押下**
-
-
-###  ■ useコマンドからのSDKインストールで、下記エラー出る場合
+  
+    
+  
+. 
+## 🟡 useコマンドからのSDKインストールで、下記エラー出る場合
 ```
  　Could not install 3.13.4
   　     or
@@ -64,8 +70,11 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 ```
 
 　★ 管理者コマンドプロンプトから、「`fvm use 3.13.4`」を実行する
-
-### ■※補足※
+  
+    
+  
+. 
+## 🟡※補足※
 FVMを導入したら、ターミナルでflutterコマンドを使用するとき、先頭にfvmをつける必要があります。
 （例）
 　・導入前 ：flutter clean
@@ -73,9 +82,11 @@ FVMを導入したら、ターミナルでflutterコマンドを使用すると�
   
   
 **ーーーーーーーーー　【FVMの続き】プロジェクトに導入する人のみ（Gitで共有されるため）　ーーーーーーーー*
-
-
-###  ■ VSCodeに以下追記
+  
+    
+  
+. 
+## 🟡■ VSCodeに以下追記
 　★.gitignore
   　`.fvm/flutter_sdk`　←追記
   　　https://fvm.app/docs/getting_started/configuration
@@ -99,12 +110,59 @@ FVMを導入したら、ターミナルでflutterコマンドを使用すると�
   }
 }
 ```
+  
     
   
-  
-# Freezedについて
+.
+# 🟩 Freezedについて
 ーーーーーーーーーーーーー【　Freezed　】ーーーーーーーーーーーー
 https://note.com/saburo_engineer/n/n2c3774008016
 
 グローバルにステート情報を管理したい場合：Riverpod、
 一つのwidgetでステート情報が完結する場合：Flutter Hooks
+  
+    
+  
+.
+# 🟩  新規プロジェクトの作成手順
+1. ctrl + Shift + p から　コマンドパレットを開き、「flutter」と入力
+2. 【Flutter: NewProject】-> 【application】を選択
+3. 格納したいフォルダーを選択（flutter_projなど）
+4. Project 名を入力
+5. 生成されたProjectより、LinuxやWebなど、不要なフォルダーは削除
+ 
+  
+  
+## 🟡 
+ 
+```dart
+```
+  
+    
+  
+.
+# 🟩
+  
+  
+  
+## 🟡 
+ 
+```dart
+```
+  
+    
+  
+.
+# 🟩  
+
+  
+  
+## 🟡
+
+ 
+```dart
+```
+  
+    
+  
+.
