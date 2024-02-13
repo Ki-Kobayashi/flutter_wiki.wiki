@@ -34,8 +34,8 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 3. 格納したいフォルダーを選択（flutter_projなど）
 4. Project 名を入力
 5. 生成されたProjectより、LinuxやWebなど、不要なフォルダーは削除
-6. FVMで使用するFlutterSDKのバージョンを指定
-7. 以下の設定
+6. FVMで使用するFlutterSDKのバージョンを指定（**※次項で手順解説**）
+7. 以下の設定  
 [VSCodeの設定・ショートカット集](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/VSCode%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%83%BB%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E9%9B%86) 
   
   
