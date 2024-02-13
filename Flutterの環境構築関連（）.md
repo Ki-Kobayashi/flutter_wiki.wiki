@@ -30,34 +30,38 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
   
 .
 # 🟩 FVMの導入
-### ■FVMのインストール
+## 🟡 FVMのインストール
 `dart pub global activate fvm`
 
   
   
 ## 🟡 「fvm --version」で下記エラーが出る場合
-　　'fvm' は、内部コマンドまたは外部コマンド、
-　　操作可能なプログラムまたはバッチ ファイルとして認識されていません。
-
-　1. 「`dart pub global activate fvm`」再実行
-　2. Warning箇所でpathが表示される
-  3. Pathを環境変数に追加する（Pathを通す）
-
+'fvm' は、内部コマンドまたは外部コマンド、操作可能なプログラムまたはバッチ ファイルとして認識されていません。  
+  
+1. 「`dart pub global activate fvm`」再実行  
+2. Warning箇所でpathが表示される  
+3. Pathを環境変数に追加する（Pathを通す）  
+    
   
     
   
 . 
 ## 🟡 fvmがインストールされたか確認
-　※Pathを通したら、コマンドプロンプトやVSCodeを立ち上げ直して確認すること
-　`fvm --version`
+※Pathを通したら、コマンドプロンプトやVSCodeを立ち上げ直して確認すること  
+  
+　`fvm --version`  
   
     
   
 . 
-## 🟡 プロジェクトに指定したFLutterSDKを適用
-　`fvm use 3.13.4`
-
-　※上記バージョンがインストールされていなければ聞かれるので、**「y」押下**
+## 🟡 【🛑FVM導入済 ＋ 新規Proj作成なら、ここから】プロジェクトに指定したFLutterSDKを適用
+  
+* 最新の安定バージョンの確認　：　`fvm releases`   
+　　👉stable となっている最新のバージョンを確認する  
+  
+* バージョンを変更しコマンドを、実行　:　`fvm use 3.13.4`  
+  
+※上記バージョンがインストールされていなければ聞かれるので、**「y」押下**  
   
     
   
@@ -69,16 +73,16 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 　 Seems you don't have the required permissions on
 ```
 
-　★ 管理者コマンドプロンプトから、「`fvm use 3.13.4`」を実行する
+### 💎管理者コマンドプロンプトから、プロジェクトのルートへ移動し、「`fvm use 3.13.4`」を実行する  
   
     
   
 . 
 ## 🟡※補足※
-FVMを導入したら、ターミナルでflutterコマンドを使用するとき、先頭にfvmをつける必要があります。
-（例）
-　・導入前 ：flutter clean
-　・導入”後"：fvm fllutter clean
+FVMを導入したら、ターミナルでflutterコマンドを使用するとき、先頭にfvmをつける必要があります。  
+（例）  
+　・導入前 ：flutter clean  
+　・導入”後"：fvm fllutter clean  
   
   
 **ーーーーーーーーー　【FVMの続き】プロジェクトに導入する人のみ（Gitで共有されるため）　ーーーーーーーー*
@@ -87,16 +91,21 @@ FVMを導入したら、ターミナルでflutterコマンドを使用すると�
   
 . 
 ## 🟡■ VSCodeに以下追記
-　★.gitignore
-  　`.fvm/flutter_sdk`　←追記
-  　　https://fvm.app/docs/getting_started/configuration
   
+.  
+### 　💎.gitignore  
+  　`.fvm/flutter_sdk`　←追記  
+  　　https://fvm.app/docs/getting_started/configuration  
   
-　★.vscode/settings.json
-　　※↑ファイルの開き方（ワークスペース）
-	・「>open settings json」 をVSCode上部から入力
-	・選択肢から、ワークスペースの方を選択
-	・以下を追記
+   
+.   
+### 　💎.vscode/settings.json  
+　　※↑ファイルの開き方（ワークスペース）  
+	・「>open settings json」 をVSCode上部から入力  
+	・選択肢から、ワークスペースの方を選択  
+	・以下を追記  
+    
+.  
 ```
 {
   "dart.flutterSdkPath": ".fvm/flutter_sdk",
