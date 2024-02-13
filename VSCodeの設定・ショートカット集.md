@@ -1,34 +1,51 @@
-# ショートカット
+  
+    
+  
+.
+# 🟩 ショートカット
 
 * 警告修正・Widget操作：　`ctrl + .` 
 * コマンド： `ctrl + shit + P`
 * ファイル検索： `ctrl + P`
 * 変数名の一括変更：`shift + Command + L`
-
-
-# その他：作業効率UP
-## フォントの拡大・縮小をする設定(Ctrl + マウスホイール)
+  
+    
+  
+.
+# 🟩 その他：作業効率UP
+  
+ 
+.   
+## 🟡  フォントの拡大・縮小をする設定(Ctrl + マウスホイール)
 1. メニューバーから「ファイル(F)」→「ユーザー設定」→「設定」をクリック
 2. 下記画像の設定
 <img src="https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/673b4119-bd17-4bb8-b71c-47a4c34f0527" width="50%" />
 
-## VSCodeの外観サイズの変更
+  
+ 
+.   
+## 🟡 VSCodeの外観サイズの変更
 **■ ショートカット**
 
 * 拡大 ： Ctrl  +  ;
 * 縮小 ： Ctrl  +  -
 * ズームのリセット ： Ctrl  + 0
-
-## Dartでファイル保存時にセミコロンを自動挿入
-ワークスペースのsetting.json
-
-
-## ファイル保存時の自動アクション追加
+  
+ 
+.   
+## 🟡  Dartでファイル保存時にセミコロンを自動挿入
+【ワークスペースではなく、Userの方が良さそう。チーム共有したいなら、ワークスペースかな】
+　　ワークスペースのsetting.json
+  
+ 
+.   
+## 🟡 ファイル保存時の自動アクション追加
 ★参考元：https://zenn.dev/inari_sushio/articles/0f4c606c8340ee
-1. Ctrl/Cmd+Shift+P →「Preferences: Open Settings (JSON)」
+1. Ctrl/Cmd+Shift+P →「Preferences: Open Settings (JSON)」**【User】**
 2. .vscode/settings.json に以下追記
-
-■【補足】※コード整形箇所（editor.xxx）でdartに絞りたいときは、下記**[dart]ブロックで囲う**
+  
+.  
+### 🛑【補足】※コード整形箇所（editor.xxx）でdartに絞りたいときは、下記**[dart]ブロックで囲う**
 ```
   "[dart]": {
     "editor.codeActionsOnSave": {
@@ -36,6 +53,7 @@
     }
   }
 ```
+  
 .  
 **■ 追加内容（.vscode/settings.json）**
 ```
