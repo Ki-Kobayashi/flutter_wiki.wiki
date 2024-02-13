@@ -158,23 +158,19 @@ FVMを導入したら、ターミナルでflutterコマンドを使用すると�
 （例）  
 　・導入前 ：flutter clean  
 　・導入”後"：fvm fllutter clean  
-  
-  
-**ーーーーーーーーー　【FVMの続き】プロジェクトに導入する人のみ（Gitで共有されるため）　ーーーーーーーー*
-  
     
   
 . 
-## 🟡■ VSCodeに以下追記
+## 🛑重要🛑 VSCodeに以下追記
   
 .  
-### 　💎.gitignore  
+### 🛑.gitignore  
   　`.fvm/flutter_sdk`　←追記  
   　　https://fvm.app/docs/getting_started/configuration  
   
    
 .   
-### 　💎.vscode/settings.json  
+### 🛑.vscode/settings.json  
 　　※↑ファイルの開き方（ワークスペース）  
 	・「>open settings json」 をVSCode上部から入力  
 	・選択肢から、ワークスペースの方を選択  
