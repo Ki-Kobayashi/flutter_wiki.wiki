@@ -13,15 +13,13 @@
     
   
 .
-# 🟩使い方
+# 🟩　パッケージのインストール
+
+`flutter pub add envied ` 
+`flutter pub add build_runner --dev ` 
+`flutter pub add envied_generator --dev  `
   
-  
-  
-## 🟡 
-flutter pub add envied
-flutter pub add build_runner --dev  
-flutter pub add envied_generator --dev  
- 
+.  
 ```yaml
 dependencies:
   flutter:
@@ -40,14 +38,31 @@ dev_dependencies:
     
   
 .
-# 🟩  
+# 🟩 .envの準備 
 
   
   
-## 🟡
+## 🟡「.env」はプロジェクトルートに配置
 
- 
+### 💎「.env」の例
 ```dart
+# API_KEY名
+API_KEY_NAME="xxxx-api-key"
+# 開発・テスト環境
+API_KEY="XXxxxxxxxxxxxxx"
+# 本番環境環境（仮）
+# API_KEY="YYYyyyyYYYyyyyyyy"
+
+# （テスト環境）プレフィックス「VITE_」を付けて定義
+# PREFIX_APP_BUCKET_URL="https://sample-bucket-dev.s3.ap-northeast-1.amazonaws.com/"
+
+# （ローカル環境）APIベースURL
+# BASE_URL=http://localhost/api/v1/
+
+# （テスト環境）APIベースURL
+BASE_URL=https://sample-dev.example.com/api/v1/
+# （テスト環境）xx共有用URLのPrefix
+PREFIX_DEEP_LINK=https://sample-dev.example.com/xxxx/
 ```
   
     
