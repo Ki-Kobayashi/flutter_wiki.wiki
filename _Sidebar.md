@@ -27,7 +27,7 @@
     * [[💎flutter_secure_storage]]
        * [[flutter_secure_storage： 導入+使い方]]
     * [[💎envied（Env）]]
-       * [[envie： 導入+使い方]]
+       * [[envied： 導入+使い方]]
     * [[💎]]
     * [[💎]]
     * [[💎]]
