@@ -44,8 +44,6 @@ dev_dependencies:
 .
 # 🟩 .envの準備 
 
-  
-  
 ## 🟡「.env」の作成
   
 配置場所は任意  
@@ -59,14 +57,14 @@ dev_dependencies:
 ### 💎「.env」の例
 ```dart
 # API_KEY名
-API_KEY_NAME="xxxx-api-key"
+API_KEY_NAME=xxxx-api-key
 # 開発・テスト環境
-API_KEY="XXxxxxxxxxxxxxx"
+API_KEY=XXxxxxxxxxxxxxx
 # 本番環境環境（仮）
-# API_KEY="YYYyyyyYYYyyyyyyy"
+# API_KEY=YYYyyyyYYYyyyyyyy
 
 # （テスト環境）プレフィックス「VITE_」を付けて定義
-# PREFIX_APP_BUCKET_URL="https://sample-bucket-dev.s3.ap-northeast-1.amazonaws.com/"
+# PREFIX_APP_BUCKET_URL= https://sample-bucket-dev.s3.ap-northeast-1.amazonaws.com/" 
 
 # （ローカル環境）APIベースURL
 # BASE_URL=http://localhost/api/v1/
@@ -80,29 +78,70 @@ PREFIX_DEEP_LINK=https://sample-dev.example.com/xxxx/
     
   
 .
-# 🟩  
-
-  
-  
-## 🟡
-
+# 🟩【.gitignore】に追加
+以下を追加しないと、**平文の機密情報がGithubなどにあがってしまい、漏洩の原因**になる  
  
 ```dart
+# 環境ファイル
+.env
+env.g.dart
 ```
   
     
   
 .
-# 🟩  
+# 🟩 【env.dart】を作成   
 
+🚨各`@EnviedField`に、【`obfuscate: true`】をつけること  
   
+  　　👉 **開発中でも暗号化**して自動生成ファイルを作成してくれる  
+　　　　　　※盗み見する**「ショルダーハッキング」の対策**になる  
   
-## 🟡
-
- 
+.  
 ```dart
+import 'package:envied/envied.dart';
+
+part 'env.g.dart';
+
+// @Envied() 👈「.env」をプロジェクトのルートに配置した場合
+@Envied(path: 'scripts/env/.env')  👈「.env」を root/scripts/env 内に配置した場合
+abstract class Env {
+  @EnviedField(varName: 'API_KEY_NAME', defaultValue: '', obfuscate: true)　👈 【obfuscate: true】開発中でも暗号化して自動生成ファイルを作成してくれる
+  static String apiKeyName = _Env.apiKeyName;
+
+  @EnviedField(varName: 'API_KEY', defaultValue: '', obfuscate: true)
+  static String apiKey = _Env.apiKey;
+
+  @EnviedField(varName: 'BASE_URL', defaultValue: '', obfuscate: true)
+  static String baseUrl = _Env.baseUrl;
+
+  @EnviedField(varName: 'PREFIX_DEEP_LINK', defaultValue: '', obfuscate: true)
+  static String prefixDeepLink = _Env.prefixDeepLink;
+
+  @EnviedField(
+      varName: 'PREFIX_APP_BUCKET_URL', defaultValue: '', obfuscate: true)
+  static String prefixAppBucketUrl = _Env.prefixAppBucketUrl ;
+}
 ```
   
+     
+.
+## 🟡　env.g.dart を生成する
+  
+下記コマンドを実行  
+  
+`fvm flutter pub run build_runner build --delete-conflicting-outputs`
+  
+  
+なんかおかしくなったら・・・・  
+以下コマンドを順に実行  
+  
+`fvm flutter clean `  
+`fvm flutter pub get`  
+`fvm flutter pub run build_runner build --delete-conflicting-outputs`  
+  
+  
+env.g.dart が作成されれば成功！
     
   
 .
