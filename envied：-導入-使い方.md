@@ -1,8 +1,12 @@
 # 🟩flutter_dotenvではなく、「envied」を使用する理由
+  
 * 🛑 flutter_dotenv： アセットフォルダに、隠したい情報が暗号化されず、平文保存  
+  
 　　　　👉 リリース後、逆コンパイルにより、機密情報が漏洩するリスクがある
   
+.  
 * 💎 envied（エンビード）: 平文保存されることなく、難読化してくれる  
+  
 　　　　👉 gitignoreに**「envファイル」「env.g.dart」**を追加✅  
 　　　　👉 リリース時は、**「envファイル」を削除📛**しておく  
 　　　　　　　（残しておくと**平文残し**となり、逆コンパイルにより、機密情報が漏洩するリスク） 
@@ -42,8 +46,16 @@ dev_dependencies:
 
   
   
-## 🟡「.env」はプロジェクトルートに配置
-
+## 🟡「.env」の作成
+  
+配置場所は任意  
+  
+* プロジェクトのルートに配置  
+* scriptsフォルダー > envフォルダーを作成し、その中に配置  
+![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/8bbb5188-993f-454d-a48f-98fb3cc50edd)
+  
+  
+.  
 ### 💎「.env」の例
 ```dart
 # API_KEY名
