@@ -38,16 +38,18 @@ fvm flutter pub add --dev json_serializable
   
 .
 # 🟩 analysis_options.yaml に以下追加 
-Analysisからfreezedが生成したコードを除外し、warningだらけを防ぐ  
-（※json_serializable　未使用なら、不要）  
+  
+ 
   
 ```yaml
 analyzer:
+  plugins:
+    - custom_lint 👈 riverpod_lintを有効にする
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
   errors:
-    invalid_annotation_target: ignore
+    invalid_annotation_target: ignore　👈Analysisからfreezedが生成したコードを除外し、warningだらけを防ぐ（※json_serializable　未使用なら、不要） 
 ``` 
     
   
