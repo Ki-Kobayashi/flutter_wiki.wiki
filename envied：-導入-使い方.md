@@ -18,10 +18,10 @@
   
 .
 # 🟩　パッケージのインストール
-
-`flutter pub add envied ` 
-`flutter pub add build_runner --dev ` 
-`flutter pub add envied_generator --dev  `
+  
+`flutter pub add envied `   
+`flutter pub add build_runner --dev `   
+`flutter pub add envied_generator --dev  `  
   
 .  
 ```yaml
