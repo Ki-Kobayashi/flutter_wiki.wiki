@@ -47,7 +47,26 @@ flutter pub add dev:【**dev_**dependenciesに追加したいパッケージ名�
   
     
   
-.
+.   
+## 🟡 analysis_options.yaml に以下追加 
+  
+ 
+  
+```yaml
+analyzer:
+  plugins:
+    - custom_lint 👈 riverpod_lintを有効にする
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    invalid_annotation_target: ignore　👈freezedが生成したコードを除外し、warningだらけを防ぐ（※json_serializable　未使用なら、不要） 
+``` 
+  
+  
+    
+  
+.   
 # 🟩 STEP_1: MyApp を ProviderScopeで囲う
  
 ```dart
