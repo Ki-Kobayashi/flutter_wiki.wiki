@@ -235,14 +235,93 @@ class Application extends ConsumerWidget {
     
   
 .
-# 🟩  
-
+# 🟩 状態保持のボトムナビゲーション 
+AppRouter.dartと併せて、以下を設定する  
   
   
-## 🟡
-
+## 🟡　ボトムナビゲーション配置Widget
  
 ```dart
+
+class IndexPageextends StatelessWidget {
+  const IndexPage({
+    super.key,
+    required this.navigationShell,
+  });
+  static const path = '/';
+  static const pathName = 'index';
+
+  final StatefulNavigationShell navigationShell;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => primaryFocus?.unfocus(),
+      onLongPress: () => primaryFocus?.unfocus(),
+      child: Scaffold(
+        appBar: navigationShell.currentIndex == 0
+            ? const SearchAppbar()
+            : null,
+        body: WillPopScope(
+          onWillPop: () async {
+            return false;
+          },
+          child: SafeArea(
+            child: navigationShell,
+          ),
+        ),
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: navigationShell.currentIndex,
+          onTap: (index) => _goBranch(index),
+          items: <BottomNavigationBarItem>[
+            BottomNavigationBarItem(
+              activeIcon: _tabIcon('assets/images/tab_active_xxx.png'),
+              icon: _tabIcon('assets/images/tab_xxx.png'),
+              label: 'AAA',
+            ),
+            BottomNavigationBarItem(
+              activeIcon: _tabIcon('assets/images/tab_active_xxx.png'),
+              icon: _tabIcon('assets/images/tab_xxx.png'),
+              label: 'AAA',
+            ),
+            BottomNavigationBarItem(
+              activeIcon: _tabIcon('assets/images/tab_active_xxx.png'),
+              icon: _tabIcon('assets/images/tab_xxx.png'),
+              label: 'AAA',
+            ),
+            BottomNavigationBarItem(
+              activeIcon: _tabIcon('assets/images/tab_active_xxx.png'),
+              icon: _tabIcon('assets/images/tab_xxx.png'),
+              label: 'AAA',
+            ),
+            BottomNavigationBarItem(
+              activeIcon: _tabIcon('assets/images/tab_active_xxx.png'),
+              icon: _tabIcon('assets/images/tab_xxx.png'),
+              label: '',
+            ),
+          ],
+          type: BottomNavigationBarType.fixed,
+        ),
+      ),
+    );
+  }
+
+  SizedBox _tabIcon(String path) {
+    return SizedBox(
+      height: 40.0,
+      width: 50.0,
+      child: Image.asset(path),
+    );
+  }
+
+  void _goBranch(int index) {
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
+  }
+}
 ```
   
     
