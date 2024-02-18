@@ -9,7 +9,7 @@ fvm flutter pub add retrofit
 fvm flutter pub add --dev retrofit_generator
 ```
  
-```yml
+```yaml
 dependencies:
   flutter:
     sdk: flutter
@@ -123,7 +123,7 @@ ExampleRestClient exampleRestClient(ExampleRestClientRef ref) {
 }
 
 @RestApi()
-abstract class ExampleRestClient implements ExampleRestClient {
+abstract class ExampleRestClient implements ExampleDatasource {
   factory ExampleRestClientt(Dio dio) = _ExampleRestClient;
 
   @override
@@ -142,7 +142,48 @@ abstract class ExampleRestClient implements ExampleRestClient {
   );
 }
 ```
+
+API接続処理を、  
   
+* Mock用 の Jsonファイル から取得する DataSource  
+* サーバーサイドの API 接続から取得する DataSource  
+  
+で分けたい場合は、以下のように抽象クラス（Interface）を作成しておくと良い  
+
+ 
+```dart
+abstract class ExampleDatasource {
+  Future<ApiResponse<List<Item>>> getItemList();
+
+  Future<ApiResponse<ExampleResponse>> registerExample(
+    RegisterExampleRequest requestBody,
+  );
+
+  Future<ApiResponse<String>> deleteItem(
+    DeleteItemRequest requestBody,
+  );
+}
+```
+
+Mock用のJsonファイルは、「assets/mock/ココ」に配置し、  
+　　　　　pubspec.yaml に 該当ディレクトリを読み込めるよう、必要設定を追記しておく
+  
+.  
+下記は、MockJsonファイルを読み込むための、MockDataSourceの一例  
+  
+```dart
+abstract class MockExampleDatasource {
+  Future<List<Item>> fetchItemList() async {
+    final content = await json.decode(await rootBundle
+        .loadString('assets/stub/stub_items.json'));
+    final res = ApiResponse.fromJson(
+      content,
+      (Object? json) => ItemList.fromJson(json as Map<String, dynamic>),
+    );
+    return res.payload.itemList ?? [];
+  }
+}
+```
     
   
 .
@@ -154,25 +195,50 @@ abstract class ExampleRestClient implements ExampleRestClient {
 
  
 ```dart
+part 'example_repository.g.dart';
+
+@riverpod
+ExampleDatasource exampleDatasource(ExampleDatasourceRef ref) {
+  throw UnimplementedError();
+}
+
+@riverpod
+ExampleRepository exampleRepository(ExampleRepositoryRef ref) {
+  final repository = ExampleRepository(client: ref.read(exampleDatasourceProvider));
+  return repository ;
+}
+
+class ExampleRepository {
+  ExampleRepository({
+    required ExampleDatasource client,
+  }) : _client = client;
+
+  final ExampleDatasource _client;
+
+  Future<ArticleResponse> registerExample({
+    required RegisterExampleRequest requestBody,
+  }) async {
+    try {
+      final res = await _client.registerExample(requestBody);
+      if (res.statusCode != ApiStatusCode.success.statusCode) {
+        // エラー情報を表示するログを入れてもOK
+        throw NetworkError.getApiError(
+          ApiStatusCodeError(apiStatusCode: res.statusCode),
+        );
+      }
+      return res.payload;
+    } on Exception catch (e) {
+      throw NetworkError.getApiError(e);
+    }
+  }
+
+
 ```
   
     
   
 .
-# 🟩  
-
-  
-  
-## 🟡
-
- 
-```dart
-```
-  
-    
-  
-.
-# 🟩  
+# 🟩 エラーハンドリング 
 
   
   
