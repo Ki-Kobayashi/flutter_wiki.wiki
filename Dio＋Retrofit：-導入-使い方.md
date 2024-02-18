@@ -118,7 +118,7 @@ ApiResponse：　API側から、たとえば以下のように固定のパラメ
 ### 💎 Retrofit の抽象クラス作成（API取得用クラス）
 ```dart
 
-part 'article_rest_client.g.dart';
+part 'example_rest_client.g.dart';
 
 @riverpod
 ExampleRestClient exampleRestClient(ExampleRestClientRef ref) {
