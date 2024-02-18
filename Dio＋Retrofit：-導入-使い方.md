@@ -239,24 +239,27 @@ class ExampleRepository {
   
 .
 # 🟩 エラーハンドリング 
-
-
- 下記は、見直しが必要
-参考：https://gist.github.com/ashishrawat2911/1dcfde5d713f389dcebbd9a69b863145
-参考：https://zenn.dev/dev_tatsuya/articles/cffaa7c50dfad7
-参考：https://qiita.com/muttsu-623/items/2fa68fb6689c76f5415f　（Resultの方法は、RivepodのAsyncValue使用してたら、いらなそう。。。）
+  
+下記は、見直しが必要  
+  
+参考：https://gist.github.com/ashishrawat2911/1dcfde5d713f389dcebbd9a69b863145  
+参考：https://zenn.dev/dev_tatsuya/articles/cffaa7c50dfad7  
+参考：https://qiita.com/muttsu-623/items/2fa68fb6689c76f5415f  
+　（Resultの方法は、RivepodのAsyncValue使用してたら、いらなそう。。。）
+  
+.  
 ```dart
 
-sealed class NetworkExceptions implements Exception {
-  const NetworkExceptions();
+sealed class NetworkError implements Exception {
+  const NetworkError ();
 
-  static NetworkExceptions getApiError(error) {
+  static NetworkError  getApiError(error) {
     if (error is ApiStatusCodeError) {
       return error;
     }
     if (error is Exception) {
       try {
-        NetworkExceptions error0 = const _UnexpectedException();
+        NetworkError error0 = const _UnexpectedException();
         if (error is DioException) {
           switch (error.type) {
             case DioExceptionType.sendTimeout:
@@ -329,36 +332,36 @@ sealed class NetworkExceptions implements Exception {
       };
 }
 
-final class ApiStatusCodeError extends NetworkExceptions {
+final class ApiStatusCodeError extends NetworkError {
   const ApiStatusCodeError({required this.apiStatusCode});
   final int apiStatusCode;
 }
 
-final class _RequestCancelledException extends NetworkExceptions {
+final class _RequestCancelledException extends NetworkError  {
   const _RequestCancelledException();
 }
 
-final class _UnauthorisedRequestException extends NetworkExceptions {
+final class _UnauthorisedRequestException extends NetworkError {
   const _UnauthorisedRequestException();
 }
 
-final class _RequestException extends NetworkExceptions {
+final class _RequestException extends NetworkError {
   const _RequestException();
 }
 
-final class _ServiceUnavailableException extends NetworkExceptions {
+final class _ServiceUnavailableException extends NetworkError  {
   const _ServiceUnavailableException();
 }
 
-final class _SendTimeoutException extends NetworkExceptions {
+final class _SendTimeoutException extends NetworkError {
   const _SendTimeoutException();
 }
 
-final class _NoInternetConnectionException extends NetworkExceptions {
+final class _NoInternetConnectionException extends NetworkError {
   const _NoInternetConnectionException();
 }
 
-final class _UnexpectedException extends NetworkExceptions {
+final class _UnexpectedException extends NetworkError  {
   const _UnexpectedException();
 }
 
