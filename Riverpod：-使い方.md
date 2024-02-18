@@ -21,11 +21,13 @@
   
 .  
 ## 🟡AsyncValue を返す Provider は、一度取得に成功/失敗すると、invalidate しても AsyncLoading 状態にはならない  
-下記の2つを満たす状態になる
+  
+下記の2つを満たす状態になる  
 `isLoading = true `   
 `hasValue = true `   
-      
-.
+  
+  
+.  
 ### 📚【※補足※】isRefreshing 
 * 初回読み込み時：　false 
 * 再読込時：　true  
