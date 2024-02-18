@@ -187,21 +187,19 @@ abstract class MockExampleDatasource {
     
   
 .
-# 🟩  
-
-  
-  
-## 🟡
+## 🛑重要🛑　repositoryクラスに「UnimplementedError」を返す、「datasource(interface)のProvider」を定義
 
  
 ```dart
 part 'example_repository.g.dart';
 
+// 👇以下追加
 @riverpod
 ExampleDatasource exampleDatasource(ExampleDatasourceRef ref) {
   throw UnimplementedError();
 }
 
+// 👇以下のRepository に Datasourceをセット
 @riverpod
 ExampleRepository exampleRepository(ExampleRepositoryRef ref) {
   final repository = ExampleRepository(client: ref.read(exampleDatasourceProvider));
@@ -231,6 +229,49 @@ class ExampleRepository {
       throw NetworkError.getApiError(e);
     }
   }
+
+
+```
+
+```dart
+Future<void> main() async {
+  // WidgetsBindingはUIの構築やライフサイクルイベントの管理（）
+  // runApp()を呼び出す前に初期化する必要がある際に用いる（非同期処理や外部サービスの初期化が必要な場合は必須）
+  // 非同期処理が完了する前にウィジェットがビルドされることを防ぐ
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // アプリを縦方向に固定する
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
+
+  // 〇日前表示設定
+  timeago.setLocaleMessages("ja", timeago.JaMessages());
+  // google fontsの設定
+  GoogleFonts.config.allowRuntimeFetching = kDebugMode;
+
+  if (isRelease) {
+    isDevExample = false;
+  }
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        flutterSecureStorageProvider.overrideWithValue(
+          const FlutterSecureStorage(),
+        ),
+        sharedPreferencesProvider.overrideWithValue(
+          await SharedPreferences.getInstance(),
+        ),
+        // 👇以下追加
+        exampleDatasourceProvider.overrideWith((ref) => ref.watch(isDevExample
+            ? stubExampleDatasourceProvider
+            : exampleRestClientProvider)),
+      ],
+      child: const ExampleApp(),
+    ),
+  );
+}
 
 
 ```
