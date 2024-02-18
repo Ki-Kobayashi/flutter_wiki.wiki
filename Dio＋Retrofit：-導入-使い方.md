@@ -46,8 +46,12 @@ Dtoの作成は、「[Freezed： 導入+使い方](https://github.com/Ki-Kobayas
 ## 🟡 DioProviderの作成
 下記は、「[Riverpod](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/Riverpod%EF%BC%9A-%E5%B0%8E%E5%85%A5---%E5%9F%BA%E6%9C%AC%E8%A8%AD%E5%AE%9A)」導入済が前提
   
-📚Headerなどの設定参考：https://github.com/trevorwang/retrofit.dart/issues/190#issuecomment-1719090470  
- 
+📚 Headerなどの設定参考：https://github.com/trevorwang/retrofit.dart/issues/190#issuecomment-1719090470  
+📚 リトライ処理：https://zenn.dev/minma/articles/5e611fc92b9e1f  
+📚 アクセストークンの有効期限が切れた時に更新：　https://tech-blog.yayoi-kk.co.jp/entry/2023/05/23/110000#%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E3%81%AE%E5%8F%96%E5%BE%97  
+📚　上記のGithub：https://github.com/standfirm/misoca-sample-flutter/blob/main/lib/general/comm/authorization_interceptor.dart  
+  
+.   
 ```dart
 @Riverpod(keepAlive: true)
 Dio dio(DioRef ref) {
