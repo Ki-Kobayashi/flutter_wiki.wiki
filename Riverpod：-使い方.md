@@ -20,18 +20,18 @@
 .  
 ## 🟡 ref.watch(xxxProvider)
 ```dart
-final articleOrders = ref.watch(
-        articleTopControllerProvider(article.articleId));
+final articleDetail = ref.watch(
+        articleControllerProvider(articleId));
 ```
 ```dart
-final articleOrders = ref.watch(
-        articleTopControllerProvider(article.articleId).notifier);
+final articleDetail  = ref.watch(
+        articleControllerProvider(articleId).notifier);
 ```
  
 ```dart
-final articleOrders = ref.watch(
-        articleTopControllerProvider(article.articleId)
-            .select((state) => state.whenData((value) => value.articleOrders)));
+final articleDetail  = ref.watch(
+        articleControllerProvider(articleId)
+            .select((state) => state.whenData((value) => value.articleDetail)));
 ```
 
   
