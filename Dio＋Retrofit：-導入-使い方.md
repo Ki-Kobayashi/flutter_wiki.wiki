@@ -152,7 +152,7 @@ API接続処理を、
   
   
 .  
-### 💎Interface の定義　
+### 💎 Interface の定義　
 ```dart
 abstract class ExampleDatasource {
   Future<ApiResponse<List<Item>>> getItemList();
@@ -175,7 +175,7 @@ Mock用のJsonファイルは、「assets/mock/ココ」に配置し、
   
   
 .  
-### 💎
+### 💎 スタブデータの取得例
 ```dart
 abstract class MockExampleDatasource {
   Future<List<Item>> fetchItemList() async {
