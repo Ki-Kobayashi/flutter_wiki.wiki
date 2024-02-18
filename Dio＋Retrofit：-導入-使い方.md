@@ -224,7 +224,7 @@ class ExampleRepository {
 
   final ExampleDatasource _client;
 
-  Future<ArticleResponse> registerExample({
+  Future<ExampleResponse> registerExample({
     required RegisterExampleRequest requestBody,
   }) async {
     try {
