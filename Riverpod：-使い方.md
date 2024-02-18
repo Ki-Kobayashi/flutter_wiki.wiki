@@ -20,16 +20,16 @@
 .  
 ## 🟡 ref.watch(xxxProvider)
 ```dart
-final articleDetail = ref.watch(
+final articleAsync = ref.watch(
         articleControllerProvider(articleId));
 ```
 ```dart
-final articleDetail  = ref.watch(
+final articleController  = ref.watch(
         articleControllerProvider(articleId).notifier);
 ```
  
 ```dart
-final articleDetail  = ref.watch(
+final articleDetailAsync  = ref.watch(
         articleControllerProvider(articleId)
             .select((state) => state.whenData((value) => value.articleDetail)));
 ```
