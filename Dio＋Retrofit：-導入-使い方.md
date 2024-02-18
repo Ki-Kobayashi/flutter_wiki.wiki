@@ -149,8 +149,10 @@ API接続処理を、
 * サーバーサイドの API 接続から取得する DataSource  
   
 で分けたい場合は、以下のように抽象クラス（Interface）を作成しておくと良い  
-
- 
+  
+  
+.  
+### 💎Interface の定義　
 ```dart
 abstract class ExampleDatasource {
   Future<ApiResponse<List<Item>>> getItemList();
@@ -171,6 +173,9 @@ Mock用のJsonファイルは、「assets/mock/ココ」に配置し、
 .  
 下記は、MockJsonファイルを読み込むための、MockDataSourceの一例  
   
+  
+.  
+### 💎
 ```dart
 abstract class MockExampleDatasource {
   Future<List<Item>> fetchItemList() async {
@@ -189,7 +194,10 @@ abstract class MockExampleDatasource {
 .
 ## 🛑重要🛑　repositoryクラスに「UnimplementedError」を返す、「datasource(interface)のProvider」を定義
 
- 
+   
+  
+.  
+### 💎Repository
 ```dart
 part 'example_repository.g.dart';
 
@@ -232,7 +240,10 @@ class ExampleRepository {
 
 
 ```
-
+  
+  
+.  
+### 💎 main.dart
 ```dart
 Future<void> main() async {
   // WidgetsBindingはUIの構築やライフサイクルイベントの管理（）
