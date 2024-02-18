@@ -45,6 +45,8 @@ Dtoの作成は、「[Freezed： 導入+使い方](https://github.com/Ki-Kobayas
 .  
 ## 🟡 DioProviderの作成
 下記は、「[Riverpod](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/Riverpod%EF%BC%9A-%E5%B0%8E%E5%85%A5---%E5%9F%BA%E6%9C%AC%E8%A8%AD%E5%AE%9A)」導入済が前提
+  
+📚Headerなどの設定参考：https://github.com/trevorwang/retrofit.dart/issues/190#issuecomment-1719090470  
  
 ```dart
 @Riverpod(keepAlive: true)
