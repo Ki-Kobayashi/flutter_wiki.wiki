@@ -240,12 +240,128 @@ class ExampleRepository {
 .
 # 🟩 エラーハンドリング 
 
-  
-  
-## 🟡
 
- 
+ 下記は、見直しが必要
+参考：https://gist.github.com/ashishrawat2911/1dcfde5d713f389dcebbd9a69b863145
+参考：https://zenn.dev/dev_tatsuya/articles/cffaa7c50dfad7
+参考：https://qiita.com/muttsu-623/items/2fa68fb6689c76f5415f　（Resultの方法は、RivepodのAsyncValue使用してたら、いらなそう。。。）
 ```dart
+
+sealed class NetworkExceptions implements Exception {
+  const NetworkExceptions();
+
+  static NetworkExceptions getApiError(error) {
+    if (error is ApiStatusCodeError) {
+      return error;
+    }
+    if (error is Exception) {
+      try {
+        NetworkExceptions error0 = const _UnexpectedException();
+        if (error is DioException) {
+          switch (error.type) {
+            case DioExceptionType.sendTimeout:
+            case DioExceptionType.receiveTimeout:
+              logger.e('connection time out.', error: error, stackTrace: error.stackTrace);
+              error0 = const _SendTimeoutException();
+              break;
+            case DioExceptionType.cancel:
+              logger.e('connection canceled.', error: error, stackTrace: error.stackTrace);
+              error0 = const _RequestCancelledException();
+              break;
+            case DioExceptionType.badResponse:
+              final statusCode = error.response?.statusCode;
+              if (statusCode == null) break;
+
+              if (400 <= statusCode && statusCode < 500) {
+                logger.e('$statusCode:',
+                    error: error, stackTrace: error.stackTrace);
+                error0 = const _RequestException();
+              } else if (500 <= statusCode) {
+                logger.e('$statusCode:',
+                    error: error, stackTrace: error.stackTrace);
+                error0 = const _ServiceUnavailableException();
+              }
+              break;
+            case DioExceptionType.connectionError:
+              logger.e('Communication environment error: ${error.message}');
+              error0 = const _NoInternetConnectionException();
+              break;
+            default:
+              if (error.error is SocketException) {
+                logger.e('Communication environment error :${error.message}');
+                error0 = const _NoInternetConnectionException();
+                break;
+              }
+              error0 = const _UnexpectedException();
+          }
+        } else if (error is SocketException) {
+          logger.e('Communication environment error:${error.message}');
+          error0 = const _NoInternetConnectionException();
+        } else if (error is _NoInternetConnectionException) {
+          logger.e('Communication environment error:${error.errorMessage}');
+          error0 = const _NoInternetConnectionException();
+        } else {
+          logger.e('Unknown error :$error', error: error);
+          error0 = const _UnexpectedException();
+        }
+        return error0;
+      } catch (_) {
+        logger.e('Unknown error:$error');
+        return const _UnexpectedException();
+      }
+    } else {
+      logger.e('Unknown error :$error');
+      return const _UnexpectedException();
+    }
+  }
+
+  String get errorMessage => switch (this) {
+        ApiStatusCodeError(apiStatusCode: int apiStatusCode) =>
+          ApiStatusCode.getErrMessageFromStatusCode(apiStatusCode),
+        _RequestCancelledException() => StringConstants.errNetworkCancel,
+        _UnauthorisedRequestException() =>
+          StringConstants.errNetworkAuthentication,
+        _RequestException() => StringConstants.errNetworkServer, 
+        _ServiceUnavailableException() => StringConstants.errNetworkServer,
+        _SendTimeoutException() => StringConstants.errNetwork,
+        _NoInternetConnectionException() => StringConstants.errNetwork,
+        _UnexpectedException() => StringConstants.errNetworkUnexpected,
+      };
+}
+
+final class ApiStatusCodeError extends NetworkExceptions {
+  const ApiStatusCodeError({required this.apiStatusCode});
+  final int apiStatusCode;
+}
+
+final class _RequestCancelledException extends NetworkExceptions {
+  const _RequestCancelledException();
+}
+
+final class _UnauthorisedRequestException extends NetworkExceptions {
+  const _UnauthorisedRequestException();
+}
+
+final class _RequestException extends NetworkExceptions {
+  const _RequestException();
+}
+
+final class _ServiceUnavailableException extends NetworkExceptions {
+  const _ServiceUnavailableException();
+}
+
+final class _SendTimeoutException extends NetworkExceptions {
+  const _SendTimeoutException();
+}
+
+final class _NoInternetConnectionException extends NetworkExceptions {
+  const _NoInternetConnectionException();
+}
+
+final class _UnexpectedException extends NetworkExceptions {
+  const _UnexpectedException();
+}
+
 ```
   
     
