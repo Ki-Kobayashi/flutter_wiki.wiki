@@ -112,7 +112,10 @@ ApiResponse：　API側から、たとえば以下のように固定のパラメ
 * message
 * payload
   
+    
+  
 .  
+### 💎 Retrofit の抽象クラス作成（API取得用クラス）
 ```dart
 
 part 'article_rest_client.g.dart';
