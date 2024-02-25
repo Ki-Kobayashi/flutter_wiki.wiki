@@ -23,7 +23,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
-👇以下はクラスに内包（DateUtils.dart）し、staticにして呼び出した方がいい
+// 👇以下はクラスに内包（DateUtils.dart）し、staticにして呼び出した方がいい
 
 DateTime convertDateTimeFromString(String dateTimeString) {
   return DateFormat(
