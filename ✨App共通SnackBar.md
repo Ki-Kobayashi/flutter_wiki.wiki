@@ -1,4 +1,4 @@
-# 🟩  
+# 🟩 SnackBarの作成と設定 
   
   
 ## 🟡 AppSnackbarの作成
@@ -10,8 +10,8 @@ final rootScaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 class AppSnackBar {
   static ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
       buildSnackBar({
-    required String text,
-    bool isErrSnackBar = false,
+    required String content,
+    bool isErrorSnackBar  = false,
   }) {
     return rootScaffoldMessengerKey.currentState!.showSnackBar(
       SnackBar(
@@ -20,9 +20,9 @@ class AppSnackBar {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0),
         ),
-        backgroundColor: isErrSnackBar ? ConstColor.backgroundErrSnackbar : null,
+        backgroundColor: isErrorSnackBar ? ConstColor.backgroundErrSnackbar : null,
         content: Text(
-          text,
+          content,
         ),
       ),
     );
@@ -48,13 +48,14 @@ class AppSnackBar {
   
   
 .  
-# 🟩
+# 🟩使い方
+ 表示させたいタイミングで、以下を呼び出す  
   
-  
-  
-## 🟡 
- 
 ```dart
+AppSnackBar.buildSnackBar(
+  content: errMessage,
+  isErrorSnackBar: true,
+);
 ```
   
     
