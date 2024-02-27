@@ -35,7 +35,7 @@ class BackWithTitleAppBar extends StatelessWidget
             children: [
               Icon(Icons.arrow_back_ios_new_sharp),
               Text(
-                'Back,
+                'Back',
                 style: TextStyle(
                   fontSize: 16.0,
                   color: Color(0xff0076e3),
