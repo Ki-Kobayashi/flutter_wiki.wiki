@@ -40,7 +40,7 @@
        * [[flutter_secure_storage： 導入+使い方]]
     * [[💎connectivity_plus]]
        * [[connectivity_plus： 導入+使い方]]
-    * [[💎]]
+    * [[💎 Logger]]
     * [[💎]]
     * [[💎]]
  * [[🟩 テスト・Mock関連]]
