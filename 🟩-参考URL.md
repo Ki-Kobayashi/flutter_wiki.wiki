@@ -1,3 +1,43 @@
+◆Flavorの分け方  
+https://zenn.dev/altiveinc/articles/separating-environments-in-flutter#%E5%8F%82%E8%80%83%E8%A8%98%E4%BA%8B  
+　※Enviedとの掛け合わせ  
+　https://fnfidanci.medium.com/how-to-secure-api-keys-in-flutter-41cfb31ae52a  
+◆YUMEMI  
+https://github.com/yumemi-inc/flutter-training-template  
+◆YUMEMI育成  
+https://speakerdeck.com/morikann/yumemino-flutter-enziniayu-cheng-fang-fa?slide=51  
+◆Flutterアプリでやるべきこと  
+https://www.memory-lovers.blog/entry/2023/07/12/202814  
+・ローディング、スナックバー、ダイアログの共通化  
+・オンライン状態の監視  
+・パッケージ名などの変更（change_app_package_name）  
+・Envファイル（Envied）の準備  
+・フレーバー分け（[flutter_flavorizr | Flutter Package](https://pub.dev/packages/flutter_flavorizr)）  
+・[Flutter Native Splash](https://github.com/jonbhanson/flutter_native_splash)：スプラッシュの生成  
+・[Flutter Launcher Icons](https://pub.dev/packages/flutter_launcher_icons)：アプリアイコン生成（flutter_launcher_icons）  
+・[Flutter App Badger](https://pub.dev/packages/flutter_app_badger)：アプリアイコンのカウント管理（アプリアイコンの右上に通知数のバッジを表示）  
+・[Flutter Localizations](https://pub.dev/packages/flutter_localization)：多言語化  
+https://iij.github.io/bootcamp/#_2023%E5%B9%B4%E5%BA%A6%E3%82%AB%E3%83%AA%E3%82%AD%E3%83%A5%E3%83%A9%E3%83%A0%E4%B8%80%E8%A6%A7  
+◆update guard  
+https://zenn.dev/r0227n/articles/riverpod-asyncnotifier-updatemethod  
+◆AsyncNotifierの更新３つ  
+https://github.com/rrousselGit/riverpod/discussions/2423  
+◆AsyncValue を使ってローディング表示、ダイアログ表示、スナックバー表示の共通化  
+https://zenn.dev/flutteruniv_dev/articles/20221214-090833-flutter-async-value  
+◆公式：Apiレベル対応表  
+https://developer.android.com/guide/topics/manifest/uses-sdk-element?hl=ja#api-level-table  
+◆アプリ開発でFlutterを導入した話  
+https://cam-inc.co.jp/p/techblog/806118592415270021  
+◆【MethodChannel】KotlinでNative側を実装しFlutterと連携  
+https://isub.co.jp/flutter/flutter_native_linkage_with_kotlin/  
+◆Riverpod速習  
+https://qiita.com/DiegoHonda/items/b0d70b369428a13a6702  
+◆【Flutter】AsyncValue を使ってローディング表示、ダイアログ表示、スナックバー表示の共通化をしてみた  
+https://zenn.dev/flutteruniv_dev/articles/20221214-090833-flutter-async-value （編集済み）   
+  
+iij.github.io  
+  
+.  
 ## ✨✨✨ Kotlin ✨✨✨
 ◆ runCatchingとtry / finallyの違い
 https://www.baeldung.com/kotlin/runcatching-vs-try-finally
