@@ -41,6 +41,7 @@
     * [[💎connectivity_plus]]
        * [[connectivity_plus： 導入+使い方]]
     * [[💎 Logger]]
+       * [[Logger： 導入+使い方]]
     * [[💎]]
     * [[💎]]
  * [[🟩 テスト・Mock関連]]
