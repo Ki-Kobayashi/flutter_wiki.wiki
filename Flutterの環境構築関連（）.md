@@ -44,83 +44,11 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 　　👉https://zenn.dev/posita33/articles/vscode_extension_todo_tree  
   
 ![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/c6ed8a4b-3cad-4b40-9d6a-30379215dc6c)
-   
     
   
 .
-# 🟩  新規プロジェクトの作成手順
-1. ctrl + Shift + p から　コマンドパレットを開き、「flutter」と入力
-2. 【Flutter: NewProject】-> 【application】を選択
-3. 格納したいフォルダーを選択（flutter_projなど）
-4. Project 名を入力
-5. 生成されたProjectより、LinuxやWebなど、不要なフォルダーは削除
-6. FVMで使用するFlutterSDKのバージョンを指定（**※次項で手順解説**）
-7. 以下の設定  
-[VSCodeの設定・ショートカット集](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/VSCode%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%83%BB%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E9%9B%86) 
-8. pubspec.yamlに必要なパッケージを追加（以下よく使いそうなもの）  
-  
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-
-  cupertino_icons: ^1.0.2
-  freezed_annotation: ^2.4.1
-  json_annotation: ^4.8.1
-  flutter_hooks: ^0.20.1
-  hooks_riverpod: ^2.4.0
-  riverpod_annotation: ^2.1.5
-  go_router: ^10.2.0
-  dio: ^5.3.2
-  retrofit: ^4.0.1
-  shared_preferences: ^2.2.2
-  url_launcher: ^6.1.14
-  intl: ^0.18.1
-  permission_handler: ^11.0.0
-  flutter_native_splash: ^2.3.2
-  sprintf: ^7.0.0
-  email_validator: ^2.1.17
-  envied: ^0.3.0+3
-  scroll_to_index: ^3.0.1
-  scrollable_positioned_list: ^0.3.8
-  flutter_svg: ^2.0.7
-  timeago: ^3.5.0
-  logger: ^2.0.2+1
-  share_plus: ^7.2.1
-  google_fonts: ^6.1.0
-  flutter_html: ^3.0.0-beta.2
-  app_links: ^3.4.5
-  flutter_secure_storage: ^9.0.0
-
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-
-  flutter_lints: ^2.0.0
-  freezed: ^2.4.1
-  json_serializable: ^6.7.1
-  build_runner: ^2.4.6
-  riverpod_generator: ^2.3.2
-  riverpod_lint: ^2.1.0
-  custom_lint: ^0.5.3
-  retrofit_generator: ^7.0.8
-  envied_generator: ^0.3.0+3
-
-```
-9. 以下のコマンド実行    
-`fvm flutter clean`  
-`fvm flutter pub get`  
-  
-  
-## 🟡 
- 
-```dart
-```
-  
-    
-  
-.
-  
+# 🟩 VSCodeの設定   
+[VSCodeの設定・ショートカット集](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/VSCode%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%83%BB%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E9%9B%86)   
     
   
 .
@@ -220,6 +148,86 @@ https://note.com/saburo_engineer/n/n2c3774008016
 
 グローバルにステート情報を管理したい場合：Riverpod、
 一つのwidgetでステート情報が完結する場合：Flutter Hooks
+    
+  
+.
+# 🟩  新規プロジェクトの作成手順
+1. ctrl + Shift + p から　コマンドパレットを開き、「flutter」と入力
+2. 【Flutter: NewProject】-> 【application】を選択
+3. 格納したいフォルダーを選択（flutter_projなど）
+4. Project 名を入力
+5. 生成されたProjectより、LinuxやWebなど、不要なフォルダーは削除
+6. FVMで使用するFlutterSDKのバージョンを指定（**※次項で手順解説**）
+7. 以下の設定  
+[VSCodeの設定・ショートカット集](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/VSCode%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%83%BB%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E9%9B%86) 
+8. pubspec.yamlに必要なパッケージを追加（以下よく使いそうなもの）  
+  
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.2
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.8.1
+  flutter_hooks: ^0.20.1
+  hooks_riverpod: ^2.4.0
+  riverpod_annotation: ^2.1.5
+  go_router: ^10.2.0
+  dio: ^5.3.2
+  retrofit: ^4.0.1
+  shared_preferences: ^2.2.2
+  url_launcher: ^6.1.14
+  intl: ^0.18.1
+  permission_handler: ^11.0.0
+  flutter_native_splash: ^2.3.2
+  sprintf: ^7.0.0
+  email_validator: ^2.1.17
+  envied: ^0.3.0+3
+  scroll_to_index: ^3.0.1
+  scrollable_positioned_list: ^0.3.8
+  flutter_svg: ^2.0.7
+  timeago: ^3.5.0
+  logger: ^2.0.2+1
+  share_plus: ^7.2.1
+  google_fonts: ^6.1.0
+  flutter_html: ^3.0.0-beta.2
+  app_links: ^3.4.5
+  flutter_secure_storage: ^9.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^2.0.0
+  freezed: ^2.4.1
+  json_serializable: ^6.7.1
+  build_runner: ^2.4.6
+  riverpod_generator: ^2.3.2
+  riverpod_lint: ^2.1.0
+  custom_lint: ^0.5.3
+  retrofit_generator: ^7.0.8
+  envied_generator: ^0.3.0+3
+
+```
+9. 以下のコマンド実行    
+`fvm flutter clean`  
+`fvm flutter pub get`  
+  
+  
+## 🟡 
+ 
+```dart
+```
+  
+    
+  
+.
+  
+    
+  
+.
+
 
 # 🟩
   
