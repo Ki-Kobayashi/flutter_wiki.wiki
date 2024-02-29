@@ -40,9 +40,9 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 * Japanese Language Pack for Visual Studio Code
 * Path Intellisense　：　「/」を先頭にいれることで、pathの補完をしてくれる
 * Svg Preview　：　SvgデータのPreviewを見れるようになる
-* Todo Tree　：　TODO一覧を見れるようになる
-　　👉https://zenn.dev/posita33/articles/vscode_extension_todo_tree
-
+* Todo Tree　：　TODO一覧を見れるようになる  
+　　👉https://zenn.dev/posita33/articles/vscode_extension_todo_tree  
+  
 ![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/c6ed8a4b-3cad-4b40-9d6a-30379215dc6c)
    
     
