@@ -21,10 +21,29 @@
 .
 ***
 
-## 🟡 環境構築（Win11 +　VSCode）
+    
+  
+.
+# 🟩   環境構築（Win11 +　VSCode）
 https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
 
-***  
+*** 
+    
+  
+.
+# 🟩VSCodeに入れとくと良いPlugin
+* Better Comments　：　コメントを見やすくする
+* Dart
+* Error Lens　：　エラーを見やすくする
+* Flutter
+* Flutter Color　：　カラーをコード上で一目でわかるようにする
+* Japanese Language Pack for Visual Studio Code
+* Path Intellisense　：　「/」を先頭にいれることで、pathの補完をしてくれる
+* Svg Preview　：　SvgデータのPreviewを見れるようになる
+* Todo Tree　：　TODO一覧を見れるようになる
+
+![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/c6ed8a4b-3cad-4b40-9d6a-30379215dc6c)
+   
     
   
 .
