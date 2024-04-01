@@ -53,6 +53,7 @@ Dtoの作成は、「[Freezed： 導入+使い方](https://github.com/Ki-Kobayas
   
 .   
 ```dart
+
 @Riverpod(keepAlive: true)
 Dio dio(DioRef ref) {
   var dio = Dio()
@@ -79,9 +80,9 @@ Dio dio(DioRef ref) {
               return;
             }
         }
-        final appSessionId =
-            await ref.read(secureStorageRepositoryProvider).getAppSessionId();
-        if (appSessionId != null) {
+        final sessionId =
+            await ref.read(secureStorageRepositoryProvider).readSessionId();
+        if (sessionId != null) {
           options.headers['Cookie'] = 'id=$sessionId';
         }
 
@@ -90,10 +91,11 @@ Dio dio(DioRef ref) {
       onResponse: (Response<dynamic> response, handler) async {
         List<String>? rowCookies = response.headers['set-cookie'];
         if (rowCookies != null) {
-          String appSessionId = _extractAppSessionId(rowCookies);
-          if (appSessionId != '') {
-            await _saveAppSessionIds(ref, appSessionId);
+          String sessionId = _extractSessionId(rowCookies);
+          if (sessionId != '') {
+            await _saveSessionIds(ref, sessionId);
           }
+          response.statusCode;
         }
 
         return handler.next(response);
@@ -130,8 +132,6 @@ Future<void> _saveSessionIds(DioRef ref, String sessionId) async {
     await secureStorageRepository.deleteSessionId();
   }
   await secureStorageRepository.writeSessionId(id: sessionId);
-  final savedSessionId = await secureStorageRepository.readSessionId();
-  logger.d("@@@@@@@@@ XXX  end saved session ID : $savedSessionId");
 }
 ```
   
