@@ -31,7 +31,7 @@
  * [[🟩 Util]]
     * [[✨DateUtil]]
     * [[✨Validation]]
-    * [[✨]]
+    * [[✨NumberUtil]]
     * [[✨]]
     * [[✨]]
     * [[✨]]
