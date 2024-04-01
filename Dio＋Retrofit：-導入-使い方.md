@@ -380,8 +380,8 @@ sealed class NetworkError implements Exception {
   }
 
   String get errorMessage => switch (this) {
-        ApiStatusCodeError(apiStatusCode: int apiStatusCode) =>
-          ApiStatusCode.getErrMessageFromStatusCode(apiStatusCode),
+        ApiStatusCodeError(apiStatusCode: int apiStatusCode) =>　
+          ApiStatusCode.getErrMessageFromStatusCode(apiStatusCode),　　👈※次項の ApiStatusCode 参照
         _RequestCancelledException() => StringConstants.errNetworkCancel,
         _UnauthorisedRequestException() =>
           StringConstants.errNetworkAuthentication,
@@ -394,7 +394,7 @@ sealed class NetworkError implements Exception {
 }
 
 final class ApiStatusCodeError extends NetworkError {
-  const ApiStatusCodeError({required this.apiStatusCode});
+  const ApiStatusCodeError({required this.apiStatusCode});　👈※次項の ApiStatusCode 参照
   final int apiStatusCode;
 }
 
@@ -431,14 +431,65 @@ final class _UnexpectedException extends NetworkError  {
     
   
 .
-# 🟩  
+# 🟩  ApiStatusCodeの用意
 
-  
-  
-## 🟡
 
+API返却値のステータスコードを転記し、メッセージはアプリ用に丸める
  
 ```dart
+// TODO : 
+enum ApiStatusCode {
+  // なし
+  none(statusCode: 0),
+  // 成功
+  success(statusCode: 1),
+  // その他DBの致命的なエラー（DBにアクセスできないなど）
+  dbError(statusCode: 2),
+  // セッション取得エラー
+  userSessionCanNotGetError(
+    statusCode: 3,
+    message: StringConstants.errApiUserSessionCanNotGetError,
+  ),
+  // 2段階登録/更新（確認コード利用）の有効期限切れ
+  userRegistrationExpires(
+    statusCode: 4,
+    message: StringConstants.errApiUserRegistrationExpires,
+  ),
+  // ID または パスワード不一致
+  userLoginIncorrectIdOrPassword(
+    statusCode: 5,
+    message: StringConstants.errApiUserLoginIncorrectIdOrPassword,
+  ),
+
+　・
+　・
+　・
+
+  const ApiStatusCode({
+    required this.statusCode,
+    this.message,
+  });
+
+  final int statusCode;
+  final String? message;
+
+　/// ステータスコードに紐づく、エラーメッセージを取得
+  static String getErrMessageFromStatusCode(int statusCode) {
+    final apiStatus = ApiStatusCode.values.firstWhere(
+      (apiStatusCode) => apiStatusCode._isMatchStatusCode(statusCode),
+    );
+    return apiStatus.message ?? "";
+  }
+
+  /// 引数のstatusCodeと同一か
+  bool _isMatchStatusCode(int statusCode) {
+    if (statusCode == this.statusCode) {
+      return true;
+    }
+    return false;
+  }
+}
+
 ```
   
     
