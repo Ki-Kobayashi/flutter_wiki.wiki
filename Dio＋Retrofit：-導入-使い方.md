@@ -473,7 +473,7 @@ enum ApiStatusCode {
   final int statusCode;
   final String? message;
 
-　/// ステータスコードに紐づく、エラーメッセージを取得
+　/// Enumの値を順次確認し、ステータスコード に紐づく エラーメッセージ を取得
   static String getErrMessageFromStatusCode(int statusCode) {
     final apiStatus = ApiStatusCode.values.firstWhere(
       (apiStatusCode) => apiStatusCode._isMatchStatusCode(statusCode),
