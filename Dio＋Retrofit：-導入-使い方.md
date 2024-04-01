@@ -102,6 +102,37 @@ Dio dio(DioRef ref) {
 
   return dio;
 }
+
+
+
+// Set-CookieからセッションID抽出
+String _extractSessionId(List<String> rawCookies) {
+  final sessionIdPart = rawCookies
+      .map((rawCookie) {
+        return rawCookie.split(';')[0];
+      })
+      .toList()
+      .first;
+  // 不要箇所の除去
+  if (sessionIdPart.startsWith('id=')) {
+    return sessionIdPart.replaceFirst('id=', '');
+  }
+
+  return '';
+}
+
+// セッションIDの保存
+Future<void> _saveSessionIds(DioRef ref, String sessionId) async {
+  final secureStorageRepository = ref.read(secureStorageRepositoryProvider);
+  logger.d("@@@@@@@@ XXX   start save Session ID : $sessionId");
+  if (await secureStorageRepository
+      .containsKeyInSecureData(SharedPrefKeyConsts.sessionIdKey)) {
+    await secureStorageRepository.deleteSessionId();
+  }
+  await secureStorageRepository.writeSessionId(id: sessionId);
+  final savedSessionId = await secureStorageRepository.readSessionId();
+  logger.d("@@@@@@@@@ XXX  end saved session ID : $savedSessionId");
+}
 ```
   
     
