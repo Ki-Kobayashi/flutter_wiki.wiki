@@ -63,14 +63,39 @@ FVMを導入したら、ターミナルでflutterコマンドを使用すると�
     
   
 .
-# 🟩  
+# 🟩  プロジェクトに導入する人のみ（Gitで共有されるため）
 
+
+## 🟡VSCodeに以下追記
+https://fvm.app/docs/getting_started/configuration
   
   
-## 🟡
+.  
+## 🟡.gitignore
+  
+.fvm/flutter_sdk　←追記  
+  
+  
+.  
+## 🟡.vscode/settings.json
+※↑ファイルの開き方（ワークスペース）  
+	・「>open settings json」 をVSCode上部から入力  
+	・選択肢から、ワークスペースの方を選択  
+	・以下を追記  
 
  
-```dart
+```json
+{
+  "dart.flutterSdkPath": ".fvm/flutter_sdk",
+  // Remove .fvm files from search
+  "search.exclude": {
+    "**/.fvm": true
+  },
+  // Remove from file watching
+  "files.watcherExclude": {
+    "**/.fvm": true
+  }
+}
 ```
   
     
