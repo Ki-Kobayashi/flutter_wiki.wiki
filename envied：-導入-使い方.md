@@ -82,11 +82,11 @@ PREFIX_DEEP_LINK=https://sample-dev.example.com/xxxx/
 以下を追加しないと、**平文の機密情報がGithubなどにあがってしまい、漏洩の原因**になる  
  
 ```dart
-# 環境ファイル
+# （単一のenvファイルがある場合）環境ファイル
 .env
 env.g.dart
 
-// 👆👇どっちがいい？
+# （複数のenvファイルがある場合）環境ファイル
 *.env
 *.env.g.dart
 ```
