@@ -45,7 +45,7 @@
        * [[Riverpod： 導入 + 基本設定]]
        * [[✨Riverpod： 使い方]]
        * [[Riverpod： AsyncNotifier での更新３種]]
-       * [[✨]]
+       * [[✨Riverpod: テストをしやすいように]]
        * [[Riverpod： 処理速度の最適化]]
        * [[✨]]
        * [[✨]]
