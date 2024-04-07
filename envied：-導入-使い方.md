@@ -146,7 +146,21 @@ abstract class Env {
   
   
 env.g.dart が作成されれば成功！
+  
     
+  
+.
+# 🟩 呼び出し方 
+
+```dart
+var dio = Dio()
+    ..options = BaseOptions(
+      baseUrl: Env.baseUrl,　👈 Env.xxxXxxx 形式で呼ぶ
+      contentType: Headers.jsonContentType,
+      connectTimeout: const Duration(seconds: 15), 
+      receiveTimeout: const Duration(seconds: 15), 
+    );
+```    
   
 .
 # 🚨 リリース時
@@ -169,19 +183,7 @@ envファイルとは・・・
   
 役割だということ
 
-  
-    
-  
-.
-# 🟩  
 
-  
-  
-## 🟡
-
- 
-```dart
-```
   
     
   
