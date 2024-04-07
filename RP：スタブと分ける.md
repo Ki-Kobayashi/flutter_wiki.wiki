@@ -13,7 +13,8 @@ DataSourceIF を作成し、実装として、リモート と ローカル で�
 ### 📚 article_data_source.dart （抽象：データソースIF  ）
 
 ```dart
-part 'article_rest_client.g.dart'; 🛑忘れずに
+
+part 'article_rest_client.g.dart'; 🚨忘れずに！
 
 @riverpod
 ArticleDataSource articleDataSource(ArticleDataSourceRef ref) {
@@ -62,7 +63,8 @@ abstract class ArticleRestClient implements ArticleDataSource {
 ### 📚 stub / stub_article_data_source.dart 
 実装：スタブ用のデータソースを返却するクラス）  
 ```dart
-part 'stub_article_data_source.g.dart';
+
+part 'stub_article_data_source.g.dart';　🚨忘れずに！
 
 @riverpod
 StubArticleDataSource stubArticleDataSource(StubArticleDataSourceRef ref) {
@@ -113,7 +115,8 @@ class StubArticleDataSource implements ArticleDataSource {
 ## 🟡 infrastructure / repository /
  
 ```dart
-part 'article_repository.g.dart';
+
+part 'article_repository.g.dart';　🚨忘れずに！
 
 // 🚨ArticleDataSource か ここ に以下を定義するかはプロジェクト次第
 @riverpod
