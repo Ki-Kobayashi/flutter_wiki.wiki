@@ -1,24 +1,54 @@
 # 🟩  パッケージ構成例１
-* presentation
-  * screens （💡画面ごとフォルダーにstate, controllerを管理）
+* **💎 presentation**
+  * screen （💡画面ごとフォルダーにstate, controllerを管理）
      * article_list
        * article_list_screen.dart
        * state
          * xxxxState.dart(.g .freezedもここ)
        * controler
          * xxxxController.dart(.g もここ)
-  * widgets（各画面で使用する共通Widgetを配置）
-     * buttons
-     * texts
-     * appbars
-     * dialogs ....  
-* domain
-  * models
-  * services
-* infrastructure
-  * 
-  * 
+  * widget（各画面で使用する共通Widgetを配置）
+     * button
+     * text
+     * appbar
+     * dialog ....  
 
+  
+* **💎 domain**
+  * model
+  * service
+  
+* **💎 infrastructure**
+  * data_source
+  * dto
+  * repository
+    * api 
+       * article
+         * article_repository.dart (.g もここ)
+    * local 
+      * secure_storage
+         * secure_storage_repository.dart (.g もここ)
+
+  
+* **💎 resource**
+  * color
+  * dimen
+  * string_location
+  
+* **💎 provider **
+  * app_provider.dart
+  * dio_provider.dart
+  * shared_preferences_provider.dart
+  
+* **💎 util**
+  * env
+  * exception
+  * logger
+  * router
+  * date_util.dart
+  * form_valudation.dart ...
+* application.dart
+* main.dart
 
 # 🟩  大きな構成は以下とする
 ## 🟡 infrastructure / data_source /
