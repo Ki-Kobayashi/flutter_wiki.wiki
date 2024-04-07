@@ -13,11 +13,11 @@
      * appbar
      * dialog ....  
 * **💎 domain**
-  * model
+  * model  （💡Dtoに使用（List<Xxxx>）されたり、内部で利用しやすいようにする）
   * service
 * **💎 infrastructure**
   * data_source
-  * dto
+  * dto （💡apiごとに request / response フォルダーも作成：Api使用するものは基本.g .freezedも使用）
   * repository
     * api 
        * article
@@ -46,6 +46,9 @@
   
 .  
 # 🟩  大きな構成は以下とする
+## 🟡 データの流れ
+Screen　⇔　Controller　⇔　Service　⇔　Repository　⇔　DataSourceIF　⇔　DataSourceImpl（Stub / Remote）
+
 ## 🟡 infrastructure / data_source /
 * article_data_source.dart （データソースIF）
 * articlerest_client.dart （DIO + Retrofit 使用の実際のIF）
