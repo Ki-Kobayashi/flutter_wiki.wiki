@@ -35,7 +35,8 @@ abstract class ArticleDataSource {
 抽象 ：DIO + Retrofit 使用の実際のIF  
 
 ```dart
-part 'article_rest_client.g.dart';
+
+part 'article_rest_client.g.dart';　🚨忘れずに！
 
 @riverpod
 ArticleRestClient articleRestClient(ArticleRestClientRef ref) {
