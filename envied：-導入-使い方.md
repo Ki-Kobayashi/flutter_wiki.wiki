@@ -85,6 +85,10 @@ PREFIX_DEEP_LINK=https://sample-dev.example.com/xxxx/
 # 環境ファイル
 .env
 env.g.dart
+
+// 👆👇どっちがいい？
+*.env
+*.env.g.dart
 ```
   
     
