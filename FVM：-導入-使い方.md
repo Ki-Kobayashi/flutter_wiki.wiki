@@ -81,10 +81,10 @@ https://fvm.app/docs/getting_started/configuration
 ※↑ファイルの開き方（ワークスペース）  
 　　　　・ctrl + P 👉 「settings.json」と入力し、.vscode のものを選択  
   
-もしくは・・・・・　　　
-	・「>open settings json」 をVSCode上部から入力  
-	・選択肢から、ワークスペースの方を選択  
-	・以下を追記  
+もしくは・・・・・  
+　　　　・「>open settings json」 をVSCode上部から入力  
+　　　　・選択肢から、ワークスペースの方を選択  
+　　　　・以下を追記  
 
  
  
