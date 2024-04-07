@@ -12,12 +12,9 @@
      * text
      * appbar
      * dialog ....  
-
-  
 * **💎 domain**
   * model
   * service
-  
 * **💎 infrastructure**
   * data_source
   * dto
@@ -28,18 +25,14 @@
     * local 
       * secure_storage
          * secure_storage_repository.dart (.g もここ)
-
-  
 * **💎 resource**
   * color
   * dimen
   * string_location
-  
-* **💎 provider **
+* **💎 provider**
   * app_provider.dart
   * dio_provider.dart
   * shared_preferences_provider.dart
-  
 * **💎 util**
   * env
   * exception
@@ -49,7 +42,9 @@
   * form_valudation.dart ...
 * application.dart
 * main.dart
-
+  
+  
+.  
 # 🟩  大きな構成は以下とする
 ## 🟡 infrastructure / data_source /
 * article_data_source.dart （データソースIF）
