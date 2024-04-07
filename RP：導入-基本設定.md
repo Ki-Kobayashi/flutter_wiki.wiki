@@ -86,7 +86,16 @@ https://riverpod.dev/ja/docs/introduction/getting_started
    
 ## 🟡 pubspec.yaml
 以下は、**riverpod と flutter_hooksの 2つ を利用**する場合の例
- 
+```txt
+fvm flutter pub add \
+hooks_riverpod \
+riverpod_annotation \
+dev:riverpod_generator \
+dev:build_runner \
+dev:custom_lint \
+dev:riverpod_lint
+```
+
 ```yaml
 dependencies:
   flutter:
