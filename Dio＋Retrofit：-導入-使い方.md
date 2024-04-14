@@ -157,6 +157,7 @@ ApiResponse：　API側から、たとえば以下のように固定のパラメ
 
 part 'example_rest_client.g.dart';
 
+// 🚨以下は、repositoryIFに定義しておくと良き
 @riverpod
 ExampleRestClient exampleRestClient(ExampleRestClientRef ref) {
   return ExampleRestClient(ref.read(dioProvider));
