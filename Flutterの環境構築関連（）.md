@@ -13,6 +13,7 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
 
 flutter doctor でXcodeのエラーで以下がでた場合
+
 　→ Unable to get list of installed Simulator runtimes
     
 🔸以下コマンドで解決
