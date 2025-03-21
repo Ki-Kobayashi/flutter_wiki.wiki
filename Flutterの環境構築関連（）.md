@@ -41,9 +41,15 @@ https://zenn.dev/mukkun69n/articles/2f03fb7d64dbc6
 # 🟩 VSCodeの設定   
 [VSCodeの設定・ショートカット集](https://github.com/Ki-Kobayashi/flutter_wiki/wiki/VSCode%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%83%BB%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88%E9%9B%86)   
     
+    
   
 .
-# 🟩 FVMの導入
+# 🟩 FVMの導入（Windows）
+以下公式通りやればOK
+　→ https://fvm.app/documentation/getting-started/installation
+  
+.
+# 🟩 FVMの導入（Windows）
 ## 🟡 FVMのインストール
 `dart pub global activate fvm`
 
