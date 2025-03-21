@@ -11,6 +11,7 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 
 # 🟩   環境構築（Mac +　VSCode）
 https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
+https://zenn.dev/noe489/articles/b5a3571770250b
 
 flutter doctor でXcodeのエラーで以下がでた場合
 
