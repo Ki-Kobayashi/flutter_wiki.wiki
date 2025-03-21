@@ -22,17 +22,24 @@ flutter doctor でXcodeのエラーで以下がでた場合
 https://zenn.dev/mukkun69n/articles/2f03fb7d64dbc6
   
 .
-# 🟩VSCodeに入れとくと良いPlugin
+# 🟩 VSCodeに入れとくと良いPlugin
 * Better Comments　：　コメントを見やすくする
+* Code Spell Checker　：　スペルがおかしいのを教えてくれる
 * Dart
 * Error Lens　：　エラーを見やすくする
+* flutter riverpod snippets
 * Flutter
 * Flutter Color　：　カラーをコード上で一目でわかるようにする
+* GitLens
 * Japanese Language Pack for Visual Studio Code
 * Path Intellisense　：　「/」を先頭にいれることで、pathの補完をしてくれる
 * Svg Preview　：　SvgデータのPreviewを見れるようになる
 * Todo Tree　：　TODO一覧を見れるようになる  
-　　👉https://zenn.dev/posita33/articles/vscode_extension_todo_tree  
+　　👉https://zenn.dev/posita33/articles/vscode_extension_todo_tree 
+* Kotlin Language
+* Github Copilot
+* Github Copilot Chat 
+
   
 ![image](https://github.com/Ki-Kobayashi/flutter_wiki/assets/98465811/c6ed8a4b-3cad-4b40-9d6a-30379215dc6c)
     
