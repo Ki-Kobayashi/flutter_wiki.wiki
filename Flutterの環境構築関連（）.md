@@ -7,7 +7,17 @@
 https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
 
 *** 
+
+
+# 🟩   環境構築（Mac +　VSCode）
+https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
+
+flutter doctor でXcodeのエラーで以下がでた場合
+　→ Unable to get list of installed Simulator runtimes
     
+🔸以下コマンドで解決
+　xcodebuild -downloadPlatform iOS 
+https://zenn.dev/mukkun69n/articles/2f03fb7d64dbc6
   
 .
 # 🟩VSCodeに入れとくと良いPlugin
