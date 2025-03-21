@@ -28,6 +28,7 @@ https://zenn.dev/mukkun69n/articles/2f03fb7d64dbc6
 * Dart
 * Error Lens　：　エラーを見やすくする
 * flutter riverpod snippets
+Flutter freezed Helpers
 * Flutter
 * Flutter Color　：　カラーをコード上で一目でわかるようにする
 * GitLens
@@ -37,6 +38,17 @@ https://zenn.dev/mukkun69n/articles/2f03fb7d64dbc6
 * Todo Tree　：　TODO一覧を見れるようになる  
 　　👉https://zenn.dev/posita33/articles/vscode_extension_todo_tree 
 * Kotlin Language
+Dart build_runner：ビルドランナーをUI制御・デフォで「--delete-confilicting-outputs」してくれる
+
+GitHub　Pull Request and Issues: VSCodeでPR確認などができる
+Pubsoec Assist：パッケージを導入・最新化が楽になる
+Dart Barrel FIle Generator：階層ごとのバレルファイルが自動生成
+Version Lens：パッケージの最新のバーション確認が楽になる
+
+Flutter Coverrage Extension: テストコードの網羅率がわかる（lcov.infoファイル必須）
+Coverage Gutters Extension：　テスト対象外が一目でわかる（lcov.infoファイル必須）
+
+Melos
 * Github Copilot
 * Github Copilot Chat 
 
