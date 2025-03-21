@@ -49,12 +49,18 @@ https://zenn.dev/mukkun69n/articles/2f03fb7d64dbc6
 　→ https://fvm.app/documentation/getting-started/installation
  
 サイト（https://qiita.com/okaxaki/items/07b40a95b9170834def2）参考に、以下コマンドを順に実行
+
 `fvm --version`
+
 `fvm releases`
+
 `fvm install 3.xx.x`
+
 `fvm global 3.xx.x`
+
 `fvm flutter doctor`
-  👆で特に問題なければセットアップ完了
+
+  👆で特に問題なければセットアップ完了. 
 
 
 .
