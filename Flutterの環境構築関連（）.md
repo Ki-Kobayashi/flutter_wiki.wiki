@@ -9,7 +9,7 @@ https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_
 *** 
 
 
-# 🟩   環境構築（Mac +　VSCode）
+# 🟧   環境構築（Mac +　VSCode）
 https://zenn.dev/kazutxt/books/flutter_practice_introduction/viewer/06_chapter1_environment
 https://zenn.dev/noe489/articles/b5a3571770250b
 
@@ -44,7 +44,7 @@ https://zenn.dev/mukkun69n/articles/2f03fb7d64dbc6
     
   
 .
-# 🟩 FVMの導入（Windows）
+# 🟧 FVMの導入（Mac）
 以下公式通りやればOK
 　→ https://fvm.app/documentation/getting-started/installation
   
